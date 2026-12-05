@@ -38,12 +38,10 @@ Cet essai permet de vérifier le fonctionnement mécanique et pneumatique du vé
 
 Lors de la manipulation :
 
-Le vérin sort sans difficulté.
-Aucun blocage mécanique apparent n’est constaté.
-Aucun bruit de fuite d’air n’est détecté.
+Le vérin sort sans difficulté, aucun blocage et aucun bruit de fuite d’air n’est détecté
 Résultat : le vérin fonctionne correctement lors de la commande manuelle.
 
-<!-- Insérer ici une photographie du vérin et de son électrovanne -->
+<!-- Insérer ici une photographie du vérin 
 
 ## 3. Identification de la défaillance
 
@@ -52,4 +50,4 @@ Les différents contrôles permettent de constater que :
 La sortie automate fonctionne.
 Le signal électrique arrive jusqu’à l’électrovanne.
 Le vérin effectue correctement sa course lors d’une commande manuelle.
-Le dysfonctionnement est donc localisé au niveau de l’électrovanne. Son mécanisme interne de commutation est suspecté d’être défectueux, malgré la réception du signal électrique.
+Le dysfonctionnement est donc localisé au niveau de l’électrovanne. Son mécanisme interne est suspecté d’être défectueux.
