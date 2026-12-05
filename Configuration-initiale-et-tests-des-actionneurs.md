@@ -18,15 +18,15 @@ Nous disposons de deux automates : un ET 200S CPU qui va permettre de contrôler
 
 Il faut dans un premier temps relever les références sur les équipements pour configurer la partie matérielle sur TIA Portal.
 
-// Photo des équipements avec références
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/IMG_1002.jpeg)
 
 Il faut ensuite pouvoir se connecter aux automates. Étant connectés au réseau de la salle, on utilise un outil d'analyse pour repérer les appareils connectés sur le réseau et on relève les adresses MAC qui sont écrites sur chaque périphérique.
 
-// Photo de l'adresse MAC gravée sur l'automate
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/IMG_0991.jpeg)
 
 L'adresse MAC étant unique à chaque carte réseau, on fait le lien entre notre adresse MAC et l'IP qui lui est associée sur le réseau.
 
-// Image avec l'adresse MAC
+// Image avec l'adresse MAC sur l'outil d'analyse de réseau
 
 Cela permet donc de pouvoir renseigner l'adresse IP sur TIA Portal et ainsi se connecter à l'appareil.
 
@@ -56,6 +56,6 @@ Un premier mode manuel a été développé sur le Panel PC. Cela permet simpleme
 
 Il permet de commander individuellement les différents actionneurs afin de vérifier leur fonctionnement et de contrôler la bonne réponse de la partie opérative et de s'assurer qu'il n'y a pas d'erreurs dans la table d'E/S. Pour les entrées, on regarde simplement dans la table si leurs valeurs changent.
 
-// Mettre image de la table des entrées/sorties
+// Mettre image de la table des entrées/sorties avec les lunettes
 
-Les essais réalisés permettent ainsi de valider une première partie du fonctionnement matériel de l'installation.
+Les essais réalisés permettent ainsi de valider une première partie du fonctionnement matériel de l'installation. 
