@@ -14,3 +14,7 @@ Cet échange de données devra être réalisé dans les deux sens, afin de recev
 
 ![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration_r%C3%A9seau/Copie%20de%20Profinet.jpeg)
 
+//Configurations ( Horloge et S7 )
+//Fonction de communications
+//Programme qui mets dans les vars memoire
+//Test
