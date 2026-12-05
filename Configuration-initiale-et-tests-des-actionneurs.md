@@ -14,7 +14,7 @@ La maquette est déjà assemblée, aucun branchement n'est nécessaire. Les auto
 
 Nous disposons de deux automates : un ET 200S CPU qui va permettre de contrôler la partie opérative et un S7-1200 pour la supervision.
 
-// Image de communication entre automates
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/IMG_2509.jpg)
 
 Il faut dans un premier temps relever les références sur les équipements pour configurer la partie matérielle sur TIA Portal.
 
@@ -52,7 +52,7 @@ Les tables E/S nous sont fournies dans l'énoncé, il faut simplement les implé
 
 Un premier mode manuel a été développé sur le Panel PC. Cela permet simplement de tester avec une configuration minimale.
 
-// Mettre image du Panel PC et lien entre partie opérative en passant par l'automate et le panel constructeur
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/IMG_2512.jpeg)
 
 Il permet de commander individuellement les différents actionneurs afin de vérifier leur fonctionnement et de contrôler la bonne réponse de la partie opérative et de s'assurer qu'il n'y a pas d'erreurs dans la table d'E/S. Pour les entrées, on regarde simplement dans la table si leurs valeurs changent.
 
