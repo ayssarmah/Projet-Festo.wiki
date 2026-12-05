@@ -2,7 +2,7 @@
 
 Lors des essais de fonctionnement des actionneurs, un dysfonctionnement a été constaté sur le vérin de l’éjection des pièces du magasin.
 
-![](https://raw.githubusercontent.com/ayssar074/Projet-Festo/main/Images/Maintenance/IMG_1006.jpg)
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1006.jpg)
 
 ## 2. Diagnostic
 
@@ -14,7 +14,7 @@ Lors de la commande, la sortie correspondante passe bien à l’état logique 1 
 
 Résultat : la commande est correctement générée par l’automate.
 
-![](https://raw.githubusercontent.com/ayssar074/Projet-Festo/main/Images/Maintenance/IMG_1032.jpg)
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1032.jpg)
 
 ### 2.2 Vérification de la transmission électrique
 
@@ -26,13 +26,13 @@ La transmission du signal électrique entre l’automate et l’électrovanne es
 
 Résultat : le signal de commande arrive correctement jusqu’à l’électrovanne.
 
-![](https://raw.githubusercontent.com/ayssar074/Projet-Festo/main/Images/Maintenance/IMG_1033.jpg)
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1033.jpg)
 
 ### 2.3 Vérification du vérin pneumatique
 
 Le vérin étant commandé par une électrovanne bistable, il est possible de modifier manuellement sa position à l’aide de la commande prévue sur l’électrovanne.
 
-![](https://raw.githubusercontent.com/ayssar074/Projet-Festo/main/Images/Maintenance/IMG_1001.jpg)
+![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1001.jpg)
 
 Cet essai permet de vérifier le fonctionnement mécanique et pneumatique du vérin indépendamment de la commande électrique.
 
