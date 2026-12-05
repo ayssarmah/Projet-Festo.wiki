@@ -32,7 +32,9 @@ Résultat : le signal de commande arrive correctement jusqu’à l’électrovan
 
 Le vérin étant commandé par une électrovanne bistable, il est possible de modifier manuellement sa position à l’aide de la commande prévue sur l’électrovanne.
 
-![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1001.jpg)
+
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Maintenance/IMG_1001.jpeg)
+
 
 Cet essai permet de vérifier le fonctionnement mécanique et pneumatique du vérin indépendamment de la commande électrique.
 
