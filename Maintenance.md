@@ -14,7 +14,7 @@ Lors de la commande, la sortie correspondante passe bien à l’état logique 1 
 
 Résultat : la commande est correctement générée par l’automate.
 
-![](https://raw.githubusercontent.com/ayssar074/Images/Maintenance/IMG_1032.jpg)
+![](https://raw.githubusercontent.com/ayssar074/Projet-Festo/main/Images/Maintenance/IMG_1032.jpg)
 
 2.2 Vérification de la transmission électrique
 
