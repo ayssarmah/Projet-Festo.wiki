@@ -43,7 +43,7 @@ Lors de la manipulation :
 Le vérin sort sans difficulté, aucun blocage et aucun bruit de fuite d’air n’est détecté
 Résultat : le vérin fonctionne correctement lors de la commande manuelle.
 
-<!-- Insérer ici une photographie du vérin 
+// Insérer ici une photographie du vérin 
 
 ## 3. Identification de la défaillance
 
@@ -53,3 +53,6 @@ La sortie automate fonctionne.
 Le signal électrique arrive jusqu’à l’électrovanne.
 Le vérin effectue correctement sa course lors d’une commande manuelle.
 Le dysfonctionnement est donc localisé au niveau de l’électrovanne. Son mécanisme interne est suspecté d’être défectueux.
+
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Maintenance/Copie%20de%20Profinet.jpeg)
+
