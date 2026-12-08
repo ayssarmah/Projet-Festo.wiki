@@ -26,11 +26,10 @@ Il faut ensuite pouvoir se connecter aux automates. Étant connectés au réseau
 
 L'adresse MAC étant unique à chaque carte réseau, on fait le lien entre notre adresse MAC et l'IP qui lui est associée sur le réseau.
 
-// Image avec l'adresse MAC sur l'outil d'analyse de réseau
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/Capture%20d'%C3%A9cran%202026-12-08%20151254.png)
 
 Cela permet donc de pouvoir renseigner l'adresse IP sur TIA Portal et ainsi se connecter à l'appareil.
-
-// Mettre une photo du mode Online et que tout marche bien
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/Capture%20d'%C3%A9cran%202026-12-08%20151554.png)
 
 Si aucune erreur n'apparaît, c'est que la configuration matérielle est correcte. Si on obtient une erreur, plusieurs causes sont possibles. La plus fréquente est une mauvaise référence.
 
@@ -64,6 +63,6 @@ Un premier mode manuel a été développé sur le Panel PC. Cela permet simpleme
 
 Il permet de commander individuellement les différents actionneurs afin de vérifier leur fonctionnement et de contrôler la bonne réponse de la partie opérative et de s'assurer qu'il n'y a pas d'erreurs dans la table d'E/S. Pour les entrées, on regarde simplement dans la table si leurs valeurs changent.
 
-// Mettre image de la table des entrées/sorties avec les lunettes
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/Capture%20d'%C3%A9cran%202026-12-08%20151652.png)
 
 Les essais réalisés permettent ainsi de valider une première partie du fonctionnement matériel de l'installation. 
