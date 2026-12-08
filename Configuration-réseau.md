@@ -54,4 +54,4 @@ En testant les différents boutons de la partie opérative, on constate que le b
 
 On peut donc conclure que la communication entre les deux automates fonctionne correctement et que les échanges de données permettent bien de commander la partie opérative depuis le pupitre opérateur.
 
-![](//Image du pupitre qui s'allume)
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration_r%C3%A9seau/Capture%20d'%C3%A9cran%202026-12-08%20152525.png)
