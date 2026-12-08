@@ -43,7 +43,7 @@ Lors de la manipulation :
 Le vérin sort sans difficulté, aucun blocage et aucun bruit de fuite d’air n’est détecté
 Résultat : le vérin fonctionne correctement lors de la commande manuelle.
 
-<img width="1000" height="1000" alt="IMG_1124" src="https://github.com/user-attachments/assets/5421cee5-2cd9-4e60-8d00-6631be1c763b" />
+<img width="4032" height="3024" alt="IMG_1124" src="https://github.com/user-attachments/assets/6c99ee43-3f20-4fb5-8942-5257c9ab75c4" />
 
 
 ## 3. Identification de la défaillance
