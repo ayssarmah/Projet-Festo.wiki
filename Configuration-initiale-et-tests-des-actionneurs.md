@@ -40,9 +40,17 @@ Les interfaces sont configurées dans TIA Portal et constituent les supports de 
 
 Pour configurer le KTP700 Basic sur le réseau, on utilise le même processus que pour les automates.
 
-Pour le Panel PC, on sélectionne // METTRE LA RÉF SUR LE CATALOGUE, on ajoute ensuite // METTRE LA CARTE RÉSEAU DE TIA PORTAL RÉF et on assigne comme IP celle de la machine qui va contrôler. Pour la déterminer, on peut faire un IP config.
+Pour le Panel PC, on sélectionne 
 
-// Mettre un screen de IP config
+![alt](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/Capture%20d'%C3%A9cran%202026-12-08%20142536.png)
+
+On ajoute ensuite 
+
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Configuration%20initiale%20et%20tests%20des%20actionneurs/Capture%20d'%C3%A9cran%202026-12-08%20142928.png)
+
+On assigne comme IP celle de la machine qui va contrôler. Pour la déterminer, on peut faire un IP config.
+
+![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Capture%20d'%C3%A9cran%202026-12-08%20143049.png)
 
 ## 5. Implémentation des variables
 
