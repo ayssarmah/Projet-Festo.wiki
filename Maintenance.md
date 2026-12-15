@@ -1,3 +1,5 @@
+# Ejecteur magasin
+
 ## 1. Identification du problème
 
 Lors des essais de fonctionnement des actionneurs, un dysfonctionnement a été constaté sur le vérin de l’éjection des pièces du magasin.
@@ -56,3 +58,23 @@ Le vérin effectue correctement sa course lors d’une commande manuelle.
 Le dysfonctionnement est donc localisé au niveau de l’électrovanne. Son mécanisme interne est suspecté d’être défectueux.
 
 ![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Maintenance/Copie%20de%20Profinet.jpeg)
+
+
+# Magasin piece
+
+## 1. Identification du problème
+
+Lors des essais les pieces contenue dans le magasin avait tendance a se retourner cela est du a la forme initial du magasin qui est rectangulaire et tres large par raport a la taille des pieces.
+
+//Une photo de l'ancien magasin 
+
+On concoit donc un magasin circulaire qui permettra au piece de descendre sans se retourner, pour cela on prends differente mesure des pieces pour connaitre le diametre du tube, il est essentiel un espace entre les mesure et la largeur final ce qui permettra au piece de parfaitement glisser.
+
+<img width="959" height="540" alt="image(2)" src="https://github.com/user-attachments/assets/6093ff51-4223-464d-86d3-87fc59a3881e" />
+ 
+On optimiste ensuite l'utilisation de la matiere a en retirant certaine partie sur les bords on obtient ainsi ce modele final
+
+<img width="959" height="540" alt="image" src="https://github.com/user-attachments/assets/9c7c11be-862b-4994-927d-858ae9789cb0" />
+
+
+
