@@ -15,3 +15,6 @@ On utilise un OU cela permet que si l'un des boutons est appuyé, ou les deux, l
 <img width="137" height="225" alt="image" src="https://github.com/user-attachments/assets/2a0d6f4a-666c-4bc0-a2e8-494eac101a8b" />
 
 On peut donc ainsi utiliser toutes les interfaces simultanément.
+
+
+## 2. Securite secondaire
