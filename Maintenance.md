@@ -94,3 +94,17 @@ On obtient une premiere version neamoins une problematique lors de l'impression 
 En essayant cette premiere version les pieces glisses parfaitement, neamoins un autre probleme survient plusieurs pieces sont ejecter en meme temps
 
 <img width="315" height="420" alt="image" src="https://github.com/user-attachments/assets/d9a3492f-fc25-44a0-955c-930326f2739c" />
+
+On ajoute allonge donc la piece de quelque centimetre, juste assez pour bloquer la piece du dessus mais pour laisser passer la piece du magasin.
+
+On supprimera les cotes sans matiere, leurs but initial etait l'economie de matiere mais l'utilisation des support et obligatoire. Ainsi le remplisage de c'est zone devient interessant.
+
+## 3. Ajout des ameliorations
+
+//Ajouter les ameliorations cite precedements sur solids works
+
+## 4. Seconde impression 3D
+
+//Image durant et resultat
+
+## 5. Test final
