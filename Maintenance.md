@@ -85,3 +85,8 @@ On obtient un modele qui reponds parfaitment a notre cahier des charges ainsi qu
 
 On obtient une premiere version neamoins une problematique lors de l'impression avec les suports qui sont responsable de maintenir des surface on fait echoue l'impression a moitie on obtient quand meme une premiere version qui permet de s'assurer de nos mesures et d'ameliorer notre piece 
 
+<img width="521" height="569" alt="image" src="https://github.com/user-attachments/assets/5249ba5c-2bd8-44ae-a11b-a0ada630b187" />
+
+<img width="377" height="573" alt="image" src="https://github.com/user-attachments/assets/292e5828-72d1-421f-b560-d5201549749f" />
+
+
