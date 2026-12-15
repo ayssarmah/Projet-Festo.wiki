@@ -66,7 +66,7 @@ Le dysfonctionnement est donc localisé au niveau de l’électrovanne. Son méc
 
 Lors des essais les pieces contenue dans le magasin avait tendance a se retourner cela est du a la forme initial du magasin qui est rectangulaire et tres large par raport a la taille des pieces.
 
-<img width="3024" height="4032" alt="image" src="https://github.com/user-attachments/assets/c8a4e630-6614-4855-98d6-eb8c0b04cf5f" />
+<img width="432" height="576" alt="image" src="https://github.com/user-attachments/assets/c8a4e630-6614-4855-98d6-eb8c0b04cf5f" />
 
 
 ## 2. Conception
