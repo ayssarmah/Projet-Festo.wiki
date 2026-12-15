@@ -89,5 +89,6 @@ On obtient une premiere version neamoins une problematique lors de l'impression 
 
 <img width="377" height="573" alt="image" src="https://github.com/user-attachments/assets/292e5828-72d1-421f-b560-d5201549749f" />
 
-<img width="1576" height="2100" alt="image" src="https://github.com/user-attachments/assets/ea66b3d4-d0a5-4bdc-9ac0-f1ac875a1ed0" />
+## 3. Essaie et piste d'amelioration 
 
+En essayant cette premiere version les pieces glisses parfaitement, neamoins un autre probleme survient plusieurs pieces sont ejecter en meme temps
