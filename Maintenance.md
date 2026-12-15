@@ -92,3 +92,5 @@ On obtient une premiere version neamoins une problematique lors de l'impression 
 ## 3. Essaie et piste d'amelioration 
 
 En essayant cette premiere version les pieces glisses parfaitement, neamoins un autre probleme survient plusieurs pieces sont ejecter en meme temps
+
+<img width="315" height="420" alt="image" src="https://github.com/user-attachments/assets/d9a3492f-fc25-44a0-955c-930326f2739c" />
