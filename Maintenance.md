@@ -68,6 +68,9 @@ Lors des essais les pieces contenue dans le magasin avait tendance a se retourne
 
 //Une photo de l'ancien magasin 
 
+
+## 2. Conception
+
 On concoit donc un magasin circulaire qui permettra au piece de descendre sans se retourner, pour cela on prends differente mesure des pieces pour connaitre le diametre du tube, il est essentiel un espace entre les mesure et la largeur final ce qui permettra au piece de parfaitement glisser.
 
 <img width="959" height="540" alt="image(2)" src="https://github.com/user-attachments/assets/6093ff51-4223-464d-86d3-87fc59a3881e" />
@@ -76,5 +79,9 @@ On optimiste ensuite l'utilisation de la matiere a en retirant certaine partie s
 
 <img width="959" height="540" alt="image" src="https://github.com/user-attachments/assets/9c7c11be-862b-4994-927d-858ae9789cb0" />
 
+On obtient un modele qui reponds parfaitment a notre cahier des charges ainsi qu'une optimisation de la matiere 
 
+## 3. Premiere Impression 3D
+
+On obtient une premiere version neamoins une problematique lors de l'impression avec les suports qui sont responsable de maintenir des surface on fait echoue l'impression a moitie on obtient quand meme une premiere version qui permet de s'assurer de nos mesures et d'ameliorer notre piece 
 
