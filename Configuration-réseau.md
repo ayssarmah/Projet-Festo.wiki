@@ -6,6 +6,10 @@ Elle comprend la configuration de deux automates Siemens à l’aide des fonctio
 
 Cette configuration constitue une première base permettant de contrôler le fonctionnement de nos automates et de nos actionneurs. Elle permet ensuite de disposer d’une base fonctionnelle sur laquelle poursuivre le développement de l’automatisation.
 
+Tous les équipements sont reliés à l'aide d'un switch Ethernet industriel Siemens SCALANCE XB005. Celui-ci étant non configurable, il ne sera donc pas pris en compte dans la configuration réseau.
+
+<img width="380" height="500" alt="IMG_1312" src="https://github.com/user-attachments/assets/fc22f843-6482-4f1e-adbf-d78acb6f06c7" />
+
 ## 2. Principe
 
 Les actions réalisées sur les différents boutons-poussoirs sont acquises par l’automate S7-1200, tandis que la partie opérative est gérée par l’ET200S CPU. Il est donc essentiel que les informations puissent être échangées entre ces deux automates afin de pouvoir gérer la partie opérative depuis la supervision.
