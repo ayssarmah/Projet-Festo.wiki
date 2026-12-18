@@ -17,7 +17,7 @@ Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les
 - F1 - Production Normal -> Mode automatique 
 - A2 - Arret demande en fin de cycle -> On termine un cycle automatique et on en relance pas un nouveau
 - F4 - Mode Manuel, marche dans le desordre -> Tester l'ensemble des actionneurs dans le desordre 
-- D1 - Arrêt d’urgence - Arret de tous les actionneurs 
+- D1 - Arrêt d’urgence -> Arret de tous les actionneurs 
 - A5 - Préparation pour remise en route après défaillance -> S'assurer que les conditions nécessaires au redémarrage sont réunies.
 
 _Les modes F1 et A2 seront regroupés pour des raisons de simplicité._
