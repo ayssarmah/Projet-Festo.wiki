@@ -22,10 +22,12 @@ Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les
 
 _Les modes F1 et A2 seront regroupés pour des raisons de simplicité._
 
+Ainsi en selectionnant c'est mode on obtient un GEMMA complet pour notre cas les autres modes peuvent etre ajoute neamoins leurs plus value est tres faible pour notre systeme automatise.
+
+
+On obtient donc le GEMMA suivant : 
 
 <img alt="GEMMA pdf" src="https://github.com/user-attachments/assets/695f5bc3-9569-4d14-bbe1-e7dbc34e9014" />
-
-
 
 
 ## 3. Implementation  
