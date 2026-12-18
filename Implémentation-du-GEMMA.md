@@ -14,13 +14,13 @@ Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les
 
 - A6 - Mise en condition initial -> Permet de placer le bras a gauche en haut 
 - A1 - Arrêt en état initial -> Attendre pour savoir si l'on souhaite lancer un cycle automatique ou aller en mode manuel
-- F1 - Production Normal
-- A2 - Arret demande en fin de cycle 
-- F4 - Mode Manuel, marche dans le desordre 
-- D1 - Arrêt d’urgence
-- A6 - Préparation pour remise en route après défaillance
+- F1 - Production Normal -> Mode automatique 
+- A2 - Arret demande en fin de cycle -> On termine un cycle automatique et on en relance pas un nouveau
+- F4 - Mode Manuel, marche dans le desordre -> Tester l'ensemble des actionneurs dans le desordre 
+- D1 - Arrêt d’urgence - Arret de tous les actionneurs 
+- A5 - Préparation pour remise en route après défaillance -> S'assurer que les conditions nécessaires au redémarrage sont réunies.
 
-_Les modes F1 et A2 seront regroupe pour des questions de simplicite_
+_Les modes F1 et A2 seront regroupés pour des raisons de simplicité._
 
 
 <img alt="GEMMA pdf" src="https://github.com/user-attachments/assets/695f5bc3-9569-4d14-bbe1-e7dbc34e9014" />
