@@ -18,3 +18,9 @@ On peut donc ainsi utiliser toutes les interfaces simultanément.
 
 
 ## 2. Securite secondaire
+
+Les securite secondaire evite l'usure de la partie operative, lorsque que notre bras est tous a gauche on rends impossible l'action de deplacement vers la gauche. Pour cela on ajoute a notre programme ladder l'impossibilite d'activer la bobine si le capteur est a l'etat logique haut.
+
+<img alt="image" src="https://github.com/user-attachments/assets/91ee2010-b018-46ad-ba2b-97374130fbeb" />
+
+Ainsi avec ce type de dispositif on protege le materiel de notre partie operative.
