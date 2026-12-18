@@ -34,3 +34,4 @@ On obtient donc le GEMMA suivant :
 
 ## 3. Implementation  
 
+On implemante donc le GEMMA a notre programme la meilleurs facon de realise cela est d'utilise le langage SFC de [la norme CEI 61131-3](https://fr.wikipedia.org/wiki/CEI_61131-3) 
