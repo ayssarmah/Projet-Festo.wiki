@@ -8,17 +8,22 @@ La configuration du GEMMA se fera a en SFC, ainsi depuis ce programme il suffira
 
 ## 2. Selection des modes 
 
-<img  alt="GEMMA_pages-to-jpg-0001" src="https://github.com/user-attachments/assets/fe389a93-843c-4321-9931-9991591432e0" />
+<img alt="GEMMA_pages-to-jpg-0001" src="https://github.com/user-attachments/assets/fe389a93-843c-4321-9931-9991591432e0" />
 
 Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les projet sur lequel nous travaillons dans notre cas nous allons selectionne uniquement les plus pertinent pour notre cas
 
-- A6 - Mise PO dans état initial
-- A1 - Arrêt en état initial
+- A6 - Mise en condition initial -> Permet de placer le bras a gauche en haut 
+- A1 - Arrêt en état initial -> Attendre pour savoir si l'on souhaite lancer un cycle automatique ou aller en mode manuel
+- F1 - Production Normal
+- A2 - Arret demande en fin de cycle 
+- F4 - Mode Manuel, marche dans le desordre 
+- D1 - Arrêt d’urgence
+- A6 - Préparation pour remise en route après défaillance
 
-_Les modes F1 et A2 seront regroupe_
+_Les modes F1 et A2 seront regroupe pour des questions de simplicite_
 
 
-<img width="1250" height="884" alt="GEMMA pdf" src="https://github.com/user-attachments/assets/695f5bc3-9569-4d14-bbe1-e7dbc34e9014" />
+<img alt="GEMMA pdf" src="https://github.com/user-attachments/assets/695f5bc3-9569-4d14-bbe1-e7dbc34e9014" />
 
 
 
