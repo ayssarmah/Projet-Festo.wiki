@@ -26,7 +26,8 @@ Ainsi en selectionnant c'est mode on obtient un GEMMA complet pour notre cas les
 
 
 On obtient donc le GEMMA suivant : 
-<img alt="GEMMA pdf(1)" src="https://github.com/user-attachments/assets/ce9d1da4-4065-4a5d-af70-05ff8e4a5672" />
+
+<img alt="GEMMA pdf(2)" src="https://github.com/user-attachments/assets/145b9e07-71e8-46a3-b400-f85ff30f9d1f" />
 
 
 
