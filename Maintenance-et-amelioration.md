@@ -108,3 +108,5 @@ On supprimera les cotes sans matiere, leurs but initial etait l'economie de mati
 //Image durant et resultat
 
 ## 5. Test final
+
+# Piece en acier 
