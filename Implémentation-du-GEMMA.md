@@ -46,5 +46,17 @@ Chaque etape du SFC corresponds a un mode precedement choisi ainsi on obtient le
 
 Chaque transitions depends a des conditions pour passer d'un etat a un autre pour le mode manuel c'est simplement la position du commutateur mais pour l'arret d'urgence de nombreux parametre rentre en compte 
 
+On utilise que des ou afin que pour n'importe quelle situation d'urgence on puisse rentrer dans le mode D1, tous est en normalement ferme et on a la barriere optique qui a une temporisation de 600ms ce qui dans notre cas est largement suffisant si un le faisceau lumineux est coupe pour atteindre la maquette ainsi cela permet de laisser le temps a l'automate d'allumer le faisceau avant de l'eteindre. L'automate etant tres rapide il allume est analyse que la lumiere est coupe avant que le faisceau ne c'est rellement allume.
+
 <img alt="image" src="https://github.com/user-attachments/assets/0fbd7241-ea89-4975-9e83-2a1adfaf6c42" />
 
+Les programmes sont appeler a l'aide d'un qualifier "N" ainsi il reste uniquement actif le temps que l'etape est active. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/a0ea094a-9d8f-4bf7-b668-d7c4a45c38c4" />
+
+
+## 4. Conclusion et test
+
+Ainsi le GEMMA nous permet de simplifier la gestion des differents mode utilise dans l'automatisme. 
+
+En realisant les tests tout marche parfaitement et cela est coherent avec la theorie. Les procedures d'urgences ainsi que leurs acquitement fonctionnent parfaitement.
