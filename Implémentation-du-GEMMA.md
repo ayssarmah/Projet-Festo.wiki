@@ -8,7 +8,7 @@ La configuration du GEMMA se fera a en SFC, ainsi depuis ce programme il suffira
 
 ## 2. Selection des modes 
 
-<img width="(3509/10)" height="(2480/10)" alt="GEMMA_pages-to-jpg-0001" src="https://github.com/user-attachments/assets/fe389a93-843c-4321-9931-9991591432e0" />
+<img  alt="GEMMA_pages-to-jpg-0001" src="https://github.com/user-attachments/assets/fe389a93-843c-4321-9931-9991591432e0" />
 
 Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les projet sur lequel nous travaillons dans notre cas nous allons selectionne uniquement les plus pertinent pour notre cas
 
