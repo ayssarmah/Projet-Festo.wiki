@@ -34,4 +34,17 @@ On obtient donc le GEMMA suivant :
 
 ## 3. Implementation  
 
-On implemante donc le GEMMA a notre programme la meilleurs facon de realise cela est d'utilise le langage SFC de [la norme CEI 61131-3](https://fr.wikipedia.org/wiki/CEI_61131-3) 
+On implemante donc le GEMMA a notre programme la meilleurs facon de realise cela est d'utilise le langage SFC de [la norme CEI 61131-3](https://fr.wikipedia.org/wiki/CEI_61131-3). 
+
+En premier temps on supprimera tous les programmes contenues dans le "main" et on mets seulement notre GEMMA c'est lui s'occupera de quelle programme appele 
+
+<img alt="image" src="https://github.com/user-attachments/assets/46eb5806-2520-45aa-885b-02a035de885e" />
+
+Chaque etape du SFC corresponds a un mode precedement choisi ainsi on obtient le programme suivant
+
+<img alt="image" src="https://github.com/user-attachments/assets/ae4753a5-618e-4cf8-bd66-25379affc2db" />
+
+Chaque transitions depends a des conditions pour passer d'un etat a un autre pour le mode manuel c'est simplement la position du commutateur mais pour l'arret d'urgence de nombreux parametre rentre en compte 
+
+<img alt="image" src="https://github.com/user-attachments/assets/0fbd7241-ea89-4975-9e83-2a1adfaf6c42" />
+
