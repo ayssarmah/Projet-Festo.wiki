@@ -8,7 +8,7 @@ _L'ensemble de cette partie a ete realise sans aucun cours_
 
 Pour commencer sachant que nous avons jamais utiliser c'est technologie nous allons uniquement traiter une image, nous passerons ensuite a la video. La detection de couleurs reste une operation avec une certaine complexite. Il est donc important de diviser en plusieurs etape chacun des processus. 
 
-<img alt="Image initial" src="https://github.com/user-attachments/assets/17eefade-515f-49b6-ad44-1fc52829312b" />
+<img alt="Image initial" src="https://github.com/user-attachments/assets/ccf7161e-0eae-4eea-a57a-6dbae2ea4b2b" />
 
 
 
