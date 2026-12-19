@@ -112,7 +112,7 @@ On supprimera les cotes sans matiere, leurs but initial etait l'economie de mati
 ## Presentation 
 
 Notre projet dispose initialement de deux type de pieces en plastique, de couleurs differente
-<img alt="Ajouter un titre(1)" src="https://github.com/user-attachments/assets/a95618c1-a7bc-4124-9c49-29c7c5e3ea0f" />
+<img alt="image" src="https://github.com/user-attachments/assets/2c140359-bf2b-4174-87ce-d51815852ffc" />
 
 Une amelioration consiste a utiliser des capteur pour la detection des materiaux comme des capteurs inductif pour les mateiaux metalique ainsi on pourra proposer un mode de trie en fonction de la matiere et bien d'autre option. On aura donc besoin de crée des piece metalique. 
 
@@ -132,7 +132,8 @@ On rajoute un chanfrein pour faciliter le deplacement des pieces ainsi que pour 
 
 On obtient ainsi les pieces suivante 
 
-<img width="1749" height="1237" alt="Ajouter un titre(3)" src="https://github.com/user-attachments/assets/2020e5b7-6dc2-44cd-a7f7-91db928a034e" />
+<img alt="image" src="https://github.com/user-attachments/assets/058acd80-8b4a-4617-94f8-7da774dfd093" />
+
 
 ## Essaie
 
