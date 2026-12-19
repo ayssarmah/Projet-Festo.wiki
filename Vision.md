@@ -1,8 +1,34 @@
+## 1. Presentation
+
+L'une des ameliorations possible de notre maquette est l'utilisation de capteur de couleurs, neamoins leurs prix reste eleve au environ de 300€ pour simuler des contraintes budgetaire importante, on decide d'utiliser un systeme alternatif, la meilleur option est l'utilisation d'une camera c'est le dispositif qui percoit les couleurs avec le meilleurs prix, et la detection se fera a l'aide d'un Rasberry Pi qui integrera un programme python. Cette configuration tres basique permet ainsi d'utiliser de tres nombreuse technologie. 
+
+_L'ensemble de cette partie a ete realise sans aucun cours_
+
+## 2. Programme Python
+
+Pour commencer sachant que nous avons jamais utiliser c'est technologie nous allons uniquement traiter une image, nous passerons ensuite a la video. La detection de couleurs reste une operation avec une certaine complexite. Il est donc important de diviser en plusieurs etape chacun des processus. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Configuration de la camera
 //Recherche sur le reseau 
 //Config IP 
 //Recuperation du flux video avec RSTP
 
-<img  alt="image" src="https://github.com/user-attachments/assets/795642ec-e505-4f25-81e4-0682f6fc10ea" />
+<img alt="image" src="https://github.com/user-attachments/assets/795642ec-e505-4f25-81e4-0682f6fc10ea" />
 
-<img  alt="image" src="https://github.com/user-attachments/assets/9dfc1c20-1024-4858-85b9-aeffebe4fba8" />
+<img alt="image" src="https://github.com/user-attachments/assets/9dfc1c20-1024-4858-85b9-aeffebe4fba8" />
