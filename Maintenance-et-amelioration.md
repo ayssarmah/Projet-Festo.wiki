@@ -16,7 +16,7 @@ Lors de la commande, la sortie correspondante passe bien à l’état logique 1 
 
 Résultat : la commande est correctement générée par l’automate.
 
-<img  alt="image" src="https://github.com/user-attachments/assets/89d09b63-dc7a-4249-a52d-eb58c16ce4d3" />
+<img width="441" height="299" alt="image" src="https://github.com/user-attachments/assets/89d09b63-dc7a-4249-a52d-eb58c16ce4d3" />
 
 ### 2.2 Vérification de la transmission électrique
 
@@ -28,15 +28,13 @@ La transmission du signal électrique entre l’automate et l’électrovanne es
 
 Résultat : le signal de commande arrive correctement jusqu’à l’électrovanne.
 
-<img alt="image" src="https://github.com/user-attachments/assets/cd2c4a46-7408-42e8-a818-d9032a509f55" />
+<img width="299" height="441" alt="image" src="https://github.com/user-attachments/assets/cd2c4a46-7408-42e8-a818-d9032a509f55" />
 
 ### 2.3 Vérification du vérin pneumatique
 
 Le vérin étant commandé par une électrovanne bistable, il est possible de modifier manuellement sa position à l’aide de la commande prévue sur l’électrovanne.
 
-
-![](https://github.com/ayssarmah/Projet-Festo/blob/main/Images/Maintenance/IMG_1001.jpeg)
-
+<img width="299" height="441" alt="image" src="https://github.com/user-attachments/assets/143fe35d-a750-4431-bcb5-18552acf2299" />
 
 Cet essai permet de vérifier le fonctionnement mécanique et pneumatique du vérin indépendamment de la commande électrique.
 
