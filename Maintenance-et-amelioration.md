@@ -4,7 +4,7 @@
 
 Lors des essais de fonctionnement des actionneurs, un dysfonctionnement a été constaté sur le vérin de l’éjection des pièces du magasin.
 
-![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1006.jpg)
+<img alt="image" src="https://github.com/user-attachments/assets/ca21a607-e278-46eb-805f-f085ee289e50" />
 
 ## 2. Diagnostic
 
@@ -16,7 +16,7 @@ Lors de la commande, la sortie correspondante passe bien à l’état logique 1 
 
 Résultat : la commande est correctement générée par l’automate.
 
-![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1032.jpg)
+<img  alt="image" src="https://github.com/user-attachments/assets/89d09b63-dc7a-4249-a52d-eb58c16ce4d3" />
 
 ### 2.2 Vérification de la transmission électrique
 
@@ -28,7 +28,7 @@ La transmission du signal électrique entre l’automate et l’électrovanne es
 
 Résultat : le signal de commande arrive correctement jusqu’à l’électrovanne.
 
-![](https://raw.githubusercontent.com/ayssarmah/Projet-Festo/main/Images/Maintenance/IMG_1033.jpg)
+<img alt="image" src="https://github.com/user-attachments/assets/cd2c4a46-7408-42e8-a818-d9032a509f55" />
 
 ### 2.3 Vérification du vérin pneumatique
 
