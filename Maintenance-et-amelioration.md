@@ -108,3 +108,33 @@ On supprimera les cotes sans matiere, leurs but initial etait l'economie de mati
 ## 5. Test final
 
 # Piece en acier 
+
+## Presentation 
+
+Notre projet dispose initialement de deux type de pieces en plastique, de couleurs differente
+<img width="315" height="420" alt="Ajouter un titre(1)" src="https://github.com/user-attachments/assets/a95618c1-a7bc-4124-9c49-29c7c5e3ea0f" />
+
+Une amelioration consiste a utiliser des capteur pour la detection des materiaux comme des capteurs inductif pour les mateiaux metalique ainsi on pourra proposer un mode de trie en fonction de la matiere et bien d'autre option. On aura donc besoin de crée des piece metalique. 
+
+## Conception 
+
+Pour cela on mesure les pieces en plastique a l'aide d'un pied a coulisse pour avoir des pieces de la meme dimension cela nous permet ainsi de determiner la taille parfaite pour le transite sur la maquette.
+
+Different matériaux s'offre a nous, le choix a ete fait sur l'acier, le poids n'etant pas une contrainte c'est le meilleur matériaux pour la detection avec notre capteur.
+
+//Photo de mesure avec pieds a coulisse 
+
+Dans un seconds temps on fourni un schema avec les tailles afin de permetrre leurs creations par les techniciens.
+
+//Schema des pieces 
+
+## Essaie
+
+Avec un mode automatique on mets en place les pieces en metal dans le magasin et on lance un cycle, les pieces sont bien traite elle ne restent bloque a aucun endroit et leurs poids important ne gene en rien leurs manipulations.
+
+//Photo triple piece avec les pieces en metal
+
+
+# Ajout des capteur 
+
+# Pupitre operateur
