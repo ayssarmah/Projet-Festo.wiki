@@ -10,7 +10,7 @@ La configuration du GEMMA se fera a en SFC, ainsi depuis ce programme il suffira
 
 <img alt="GEMMA_pages-to-jpg-0001" src="https://github.com/user-attachments/assets/fe389a93-843c-4321-9931-9991591432e0" />
 
-Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les projet sur lequel nous travaillons dans notre cas nous allons selectionne uniquement les plus pertinent pour notre cas
+Le GEMMA contient de tres nombreux mode qui sont plus au moins utilise selon les projet sur lequel nous travaillons dans notre cas nous allons selectionne uniquement les plus pertinent 
 
 - A6 - Mise en condition initial -> Permet de placer le bras a gauche en haut 
 - A1 - Arrêt en état initial -> Attendre pour savoir si l'on souhaite lancer un cycle automatique ou aller en mode manuel
