@@ -10,7 +10,10 @@ Pour commencer sachant que nous avons jamais utiliser c'est technologie nous all
 
 <img width="430" height="520" alt="Image initial" src="https://github.com/user-attachments/assets/3c98dd84-76e6-4dd8-9c8e-2d835c43497a" />
 
+Pour realiser l'esemble de processus on utilisera, [OpenCV](https://fr.wikipedia.org/wiki/OpenCV) (Open Computer Vision) un outils spécialisée dans le traitement d'images en temps réel. Il propose une bibliotheque de tres nombreuses fonctions qui nous serons utile.
 
+### 2.1 Prétraitement de l’image
+ 
 
 
 
