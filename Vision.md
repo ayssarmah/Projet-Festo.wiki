@@ -14,6 +14,16 @@ Pour realiser l'esemble de processus on utilisera, [OpenCV](https://fr.wikipedia
 
 ### 2.1 Prétraitement de l’image
  
+Cette etape est essentiel tous la suite du traitement en depends, nous avons actuellement une image comprehensible par un humains ou l'on arrive parfaitement a observe la piece et distinguer le fonds, un ordinateur n'as pas ce rainsonnement. Grace au differente alghorithme nous allons dissocie le fonds de l'lement principal ainsi l'alghorithme de detection de forme arrivera parfaitement a visualiser la piéce. 
+
+
+OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red) 
+
+```python
+image = cv2.imread('.../Metal.JPEG', -1)
+```
+
+<img width="335" height="548" alt="Copie de Image initial" src="https://github.com/user-attachments/assets/1c41cb4b-4dba-4e3b-9085-44533e15e171" />
 
 
 
