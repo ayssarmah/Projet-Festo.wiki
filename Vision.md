@@ -121,3 +121,5 @@ black_image = np.zeros_like(image)
 [Tuto OpenCV Python #3- Dessiner (Lignes, Rectangle, Cercle et Texte)](https://youtu.be/VxoeM1ztAOY?si=3n-qxKWPVabdWFya)
 
 [Les tuples](https://courspython.com/tuple.html)
+
+[numpy.zeros_like](https://numpy.org/doc/2.2/reference/generated/numpy.zeros_like.html)
