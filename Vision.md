@@ -110,7 +110,17 @@ Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins 
 black_image = np.zeros_like(image)
 ```
 
-<img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/ea789cff-2125-4933-b862-0639ce2ecad3" />
+Nous avons donc notre matrice vierge et l'ensemble des coordonées des points qui correspondent au contour. La derniere etape consiste a ecrire une nouvelle valeurs sur les coordonees des contours. Ainsi on obtiendra une representation du contours
+
+- `black_image` - l'image noire créée avec np.zeros_like l'image sur laquelle on dessine
+- `contours` - le tuple de matrices de findContours quels contours on dessine
+- `-1` - un entier combien on en dessine
+- `(0, 255, 0)` - un tuple de 3 valeurs la couleur, en BGR
+- `2` - un entier l'épaisseur du trait, en pixels
+
+```python
+cv2.drawContours(black_image, contours, -1, (0, 255, 0), 2)
+```
 
 <img width="471" height="666" alt="Copie de Copie de Image initial(4)" src="https://github.com/user-attachments/assets/7a054217-565e-494c-a8d2-4299cbf06f8b" />
 
