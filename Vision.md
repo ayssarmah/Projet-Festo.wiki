@@ -18,7 +18,7 @@ Cette etape est essentiel tous la suite du traitement en depends, nous avons act
 
 #### 2.1.1 Lecture
 
-OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red), on utilise la fonction _imread_ qui a ete concu pour charger les images initialement et on l'enregistre dans une variable, ainsi notre image et maintenant enregistre dans une matrice qui contient l'ensemble des pixel. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la facon dont elle sont enregistrer different. 
+OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red), on utilise la fonction `imread` qui a ete concu pour charger les images initialement et on l'enregistre dans une variable, ainsi notre image et maintenant enregistre dans une matrice qui contient l'ensemble des pixel. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la facon dont elle sont enregistrer different. 
 
 Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matrice de taille $m \times n$ avec $m$ lignes et $n$ colonnes.
 
@@ -36,7 +36,7 @@ image = cv2.imread('.../Metal.JPEG', -1)
 
 Notre objectif est de séparer la pièce du fond. Ici, les pièces sont en métal gris sur un fond blanc : la couleur n'apporte rien, seule la luminosité les distingue. De plus, la méthode d'Otsu utilisée à l'étape suivante exige une image à un seul canal. Cette methode presente aussi c'est limite deux couleurs très différentes peuvent donner le même gris. Si l'objet et le fond ont la même luminosité mais des couleurs différentes, cette étape fait perdre l'information utile. Il est ainsi possible que cette methode ne fonctionne pas lors de sa mise en place sur la maquette.
 
-On utilise la fonction cvtColor qui prends deux argument en premier temps l'image au format BGR et le code de conversion COLOR_BGR2GRAY. Qui nous permet d'indiquer que l'on a une image BGR et que l'on souahite convertir en un seul canal. Et on enregistre le tous dans une variable _gray_
+On utilise la fonction cvtColor qui prends deux argument en premier temps l'image au format BGR et le code de conversion `COLOR_BGR2GRAY`. Qui nous permet d'indiquer que l'on a une image BGR et que l'on souahite convertir en un seul canal. Et on enregistre le tous dans une variable `gray`
 
 ```python
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -52,7 +52,7 @@ L'objectif est que ce seuille se placent exactement entre deux pics (trait rouge
 
 <img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/7cc9f001-0cc9-4f16-893e-7f34890894c6" />
 
-On utilise ainsi la fonction suivante _threshold_ qui prends plusieurs arguments
+On utilise ainsi la fonction suivante `threshold` qui prends plusieurs arguments
 
 - `gray` - L'image en monochrome
 - `0` - Le seuil, on utilise Otsu donc on renseigne 0
