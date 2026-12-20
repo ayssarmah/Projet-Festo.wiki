@@ -24,7 +24,7 @@ Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matr
 
 Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 0 a 255, et $m$ au nombres de pixel de l'image.
 
-Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _[IMREAD_UNCHANGED = -1](https://docs.opencv.org/4.5.1/d6/d87/imgcodecs_8hpp.html)_
+Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _IMREAD_UNCHANGED = -1_
 
 ```python
 image = cv2.imread('.../Metal.JPEG', -1)
@@ -123,3 +123,5 @@ black_image = np.zeros_like(image)
 [Les tuples](https://courspython.com/tuple.html)
 
 [numpy.zeros_like](https://numpy.org/doc/2.2/reference/generated/numpy.zeros_like.html)
+
+[IMREAD_UNCHANGED = -1](https://docs.opencv.org/4.5.1/d6/d87/imgcodecs_8hpp.html)
