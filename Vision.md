@@ -17,7 +17,14 @@ Pour realiser l'esemble de processus on utilisera, [OpenCV](https://fr.wikipedia
 Cette etape est essentiel tous la suite du traitement en depends, nous avons actuellement une image comprehensible par un humains ou l'on arrive parfaitement a observe la piece et distinguer le fonds, un ordinateur n'as pas ce rainsonnement. Grace au differente alghorithme nous allons dissocie le fonds de l'lement principal ainsi l'alghorithme de detection de forme arrivera parfaitement a visualiser la piéce. 
 
 
-OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red) 
+OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red), on utilise la fonction _imread_ qui a ete concu pour charger les images initialement et on l'enregistre dans une variable, ainsi notre image et maintenant enregistre dans une matrice qui contient l'ensemble des pixel. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la facon dont elle sont enregistrer different. 
+
+Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matrice de taille $m \times n$ avec $m$ lignes et $n$ colonnes.
+
+Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 0 a 255, et $m$ au nombres de pixel de l'image.
+
+Ainsi on a le code suivant, le [-1](https://docs.opencv.org/3.4.20/d4/da8/group__imgcodecs.html) corresponds 
+
 
 ```python
 image = cv2.imread('.../Metal.JPEG', -1)
