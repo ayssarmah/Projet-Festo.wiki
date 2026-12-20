@@ -70,11 +70,11 @@ Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH
 
 ### 2.1 Détection des contours
 
-Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pour l'ordinateur ce n'est encore qu'un tableau de pixels. Pour pouvoir encadrer la pièce, il faut des **coordonnées** : l'objectif de cette étape est de passer d'une image à des données exploitables (une aire, un rectangle, un centre).
+Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pour l'ordinateur ce n'est encore qu'un tableau de pixels. Pour pouvoir encadrer la pièce, il faut des coordonnées : l'objectif de cette étape est de passer d'une image à des données exploitables (une aire, un rectangle, un centre).
 
-La fonction `findContours` parcourt l'image binaire et repère les **frontières** entre les zones blanches et les zones noires. Pour chaque zone blanche, elle renvoie la liste des points $(x, y)$ de son bord, en pixels.
+La fonction `findContours` parcourt l'image binaire et repère les frontières entre les zones blanches et les zones noires. Pour chaque zone blanche, elle renvoie la liste des points $(x, y)$ de son bord, en pixels.
 
-On utilise la fonction _findContours_, qui prend trois arguments :
+On utilise la fonction `findContours`, qui prend trois arguments :
 
 - `ImageBinaire` - L'image binaire dans laquelle on cherche les formes
 - `cv2.RETR_EXTERNAL` - Le mode de récupération des contours : on ne garde que le contour extérieur de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés.
