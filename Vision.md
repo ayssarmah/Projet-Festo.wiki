@@ -140,8 +140,8 @@ $$
 
 - `SEUIL_AIRE = 5000` - un entier : l'aire minimale d'un contour pour être gardé, en pixels carrés. Un contour plus petit est considéré comme du bruit
 - `grands = []` - une liste vide : elle recevra les contours gardés. On crée une nouvelle liste car contours est un tuple, donc non modifiable
-- `for c in contours:` - une boucle : elle parcourt les contours un par un, et à chaque tour c désigne un seul contour (une matrice de forme $(N, 1, 2)$)
-- if `cv2.contourArea(c) > SEUIL_AIRE:` - un test : contourArea calcule l'aire du contour c en pixels carrés, et la ligne suivante n'est exécutée que si cette aire dépasse SEUIL_AIRE
+- `for c in contours:` - une boucle : elle parcourt les contours un par un, et à chaque tour c désigne un seul contour (une matrice de forme $(N, 1, 2)$ )
+- if `cv2.contourArea(c) > SEUIL_AIRE:` - un test : contourArea calcule l'aire du contour c en pixels carrés, et la ligne suivante n'est exécutée que si cette aire dépasse `SEUIL_AIRE`
 - `grands.append(c)` - ajoute le contour c à la fin de la liste grands, uniquement s'il a passé le test
 
 ```python
