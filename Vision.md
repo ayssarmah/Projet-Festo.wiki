@@ -74,23 +74,16 @@ Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pou
 
 La fonction `findContours` parcourt l'image binaire et repère les **frontières** entre les zones blanches et les zones noires. Pour chaque zone blanche, elle renvoie la liste des points $(x, y)$ de son bord, en pixels.
 
-Cette fonction cherche des **formes blanches sur un fond noir**. Or avec `THRESH_BINARY`, nos pièces sont noires sur un fond blanc. Il faut donc remplacer `THRESH_BINARY` par `THRESH_BINARY_INV`, qui inverse le résultat : les pièces deviennent blanches et le fond noir.
-
-```python
-Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-```
-<img width="600" height="452" alt="Image_screenshot_20 12 2026" src="https://github.com/user-attachments/assets/d74f1c31-bfa7-4276-8b8e-08aeac33e795" />
-
-On utilise ensuite la fonction `findContours`, qui prend trois arguments :
+On utilise la fonction _findContours_, qui prend trois arguments :
 
 - **ImageBinaire** - L'image binaire dans laquelle on cherche les formes
-- **cv2.RETR_EXTERNAL** - Le mode de récupération des contours : on ne garde que le contour **extérieur** de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés. Avec `RETR_LIST`, tous les contours sont renvoyés, y compris ceux du bruit à l'intérieur des pièces
+- **cv2.RETR_EXTERNAL** - Le mode de récupération des contours : on ne garde que le contour extérieur de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés.
 - **cv2.CHAIN_APPROX_SIMPLE** - La méthode d'approximation : on ne garde que les points utiles. Un côté droit est décrit par 2 points au lieu de plusieurs centaines
 
-La fonction nous renvoie deux valeurs : _contours_ qui correspond à l'ensemble des contours détectés, et la hiérarchie des contours, que nous n'utilisons pas, d'où le `_`.
+La fonction nous renvoie deux valeurs : _contours_ qui correspond à l'ensemble des contours détectés, et _hierarchie_ la hiérarchie des contours, que nous n'utilisons pas.
 
 ```python
-contours, _ = cv2.findContours(ImageBinaire, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+contours, hierarchie = cv2.findContours(ImageBinaire, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
 ```
 
 La variable `contours` est un **tuple** : un conteneur non modifiable qui range les contours les uns après les autres. Chaque élément est un tableau NumPy qui décrit **un seul** contour, de forme $(N, 1, 2)$ :
