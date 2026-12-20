@@ -68,7 +68,9 @@ Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH
 
 <img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
-### 2.1 Détection des contours
+### 2.2 Contours
+
+#### 2.2.1 Détection des contours
 
 Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pour l'ordinateur ce n'est encore qu'un tableau de pixels. Pour pouvoir encadrer la pièce, il faut des coordonnées : l'objectif de cette étape est de passer d'une image à des données exploitables (une aire, un rectangle, un centre).
 
@@ -96,6 +98,8 @@ La variable `contours` est un tuple c'est un conteneur Python qui range plusieur
 print(len(contours))        # nombre de contours détectés
 print(contours[0].shape)    # (N, 1, 2)
 ```
+
+#### 2.2.2 Representations des contours
 
 Les coordonnées sont exprimées en pixels, avec pour origine le **coin haut-gauche** de l'image : $x$ augmente vers la droite et $y$ vers le bas.
 
