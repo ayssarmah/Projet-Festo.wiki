@@ -68,3 +68,49 @@ Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH
 
 <img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
+### 2.1 Détection des contours
+
+#### 2.1.4 Détection des contours
+
+Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pour l'ordinateur ce n'est encore qu'un tableau de pixels. Pour pouvoir encadrer la pièce, il faut des **coordonnées** : l'objectif de cette étape est de passer d'une image à des données exploitables (une aire, un rectangle, un centre).
+
+La fonction `findContours` parcourt l'image binaire et repère les **frontières** entre les zones blanches et les zones noires. Pour chaque zone blanche, elle renvoie la liste des points $(x, y)$ de son bord, en pixels.
+
+Cette fonction cherche des **formes blanches sur un fond noir**. Or avec `THRESH_BINARY`, nos pièces sont noires sur un fond blanc. Il faut donc remplacer `THRESH_BINARY` par `THRESH_BINARY_INV`, qui inverse le résultat : les pièces deviennent blanches et le fond noir.
+
+```python
+Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+```
+
+<!-- Insérer ici l'image binaire inversée (pièces en blanc) -->
+
+On utilise ensuite la fonction `findContours`, qui prend trois arguments :
+
+- **ImageBinaire** - L'image binaire dans laquelle on cherche les formes
+- **cv2.RETR_EXTERNAL** - Le mode de récupération des contours : on ne garde que le contour **extérieur** de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés. Avec `RETR_LIST`, tous les contours sont renvoyés, y compris ceux du bruit à l'intérieur des pièces
+- **cv2.CHAIN_APPROX_SIMPLE** - La méthode d'approximation : on ne garde que les points utiles. Un côté droit est décrit par 2 points au lieu de plusieurs centaines
+
+La fonction nous renvoie deux valeurs : _contours_ qui correspond à l'ensemble des contours détectés, et la hiérarchie des contours, que nous n'utilisons pas, d'où le `_`.
+
+```python
+contours, _ = cv2.findContours(ImageBinaire, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+```
+
+La variable `contours` est un **tuple** : un conteneur non modifiable qui range les contours les uns après les autres. Chaque élément est un tableau NumPy qui décrit **un seul** contour, de forme $(N, 1, 2)$ :
+
+- $N$ : le nombre de points du contour ;
+- $1$ : une dimension imposée par OpenCV, sans utilité pour nous ;
+- $2$ : les coordonnées $(x, y)$ d'un point.
+
+```python
+print(len(contours))        # nombre de contours détectés
+print(contours[0].shape)    # (N, 1, 2)
+```
+
+Les coordonnées sont exprimées en pixels, avec pour origine le **coin haut-gauche** de l'image : $x$ augmente vers la droite et $y$ vers le bas.
+
+Comme les deux pièces se touchent, elles forment une seule zone blanche, et `findContours` renvoie donc un seul contour pour les deux. Les reflets et la texture du métal peuvent aussi produire de petits contours parasites : ce sont eux que nous filtrerons à l'étape suivante grâce à l'aire.
+
+<!-- Insérer ici l'image des contours tracés avec drawContours -->
+
+
