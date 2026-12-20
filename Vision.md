@@ -86,7 +86,7 @@ La fonction nous renvoie deux valeurs : `contours` qui correspond à l'ensemble 
 contours, hierarchie = cv2.findContours(ImageBinaire, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
 ```
 
-La variable `contours` est un **tuple** : un conteneur non modifiable qui range les contours les uns après les autres. Chaque élément est un tableau NumPy qui décrit **un seul** contour, de forme $(N, 1, 2)$ :
+La variable `contours` est un tuple c'est un conteneur Python qui range plusieurs valeurs dans un ordre précis, et qui ne peut plus être modifié une fois créé. Dans notres cas on stocke des matrices qui contienne les informations suivante 
 
 - $N$ : le nombre de points du contour ;
 - $1$ : une dimension imposée par OpenCV, sans utilité pour nous ;
@@ -108,4 +108,7 @@ Comme les deux pièces se touchent, elles forment une seule zone blanche, et `fi
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
+
 [Tuto OpenCV Python #3- Dessiner (Lignes, Rectangle, Cercle et Texte)](https://youtu.be/VxoeM1ztAOY?si=3n-qxKWPVabdWFya)
+
+[Les tuples](https://courspython.com/tuple.html)
