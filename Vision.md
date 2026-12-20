@@ -46,6 +46,13 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 #### 2.1.3 Seuillage
 
+C'est etape est essentiel grace a un alghortihme qui va determiner a partir d'un seuil si un pixel appartient a la piece ou a l'arriere plans. Pour determiner ce seuil on utilise la methode d'Otsu; on part de l'image en monochrome avec laquelle on crée un histogramme du niveaux de gris par rapport au nombre de pixel ainsi cela nous permet d'avoir une repartition, grace a Otsu on determine un seuil. Si la valeurs de notre pixel est superieur a celle du seuil le pixel est blanc ou noir et inversement. Ainsi on obtient un seuil variable qui depends de l'image analyse. 
+
+L'objectif est que ce seuille se placent exactement entre deux pics (trait rouge) ainsi on aura un seuil correct entre les pixel claire et sombre.
+
+<img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/7cc9f001-0cc9-4f16-893e-7f34890894c6" />
+
+On utilise ainsi la fonction suivante 
 ```python
 _, th2 = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 ```
