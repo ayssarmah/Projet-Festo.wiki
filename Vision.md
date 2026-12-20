@@ -23,8 +23,7 @@ Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matr
 
 Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 0 a 255, et $m$ au nombres de pixel de l'image.
 
-Ainsi on a le code suivant, le [-1](https://docs.opencv.org/3.4.20/d4/da8/group__imgcodecs.html) corresponds 
-
+Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _[IMREAD_UNCHANGED = -1](https://docs.opencv.org/4.5.1/d6/d87/imgcodecs_8hpp.html)_
 
 ```python
 image = cv2.imread('.../Metal.JPEG', -1)
@@ -32,10 +31,16 @@ image = cv2.imread('.../Metal.JPEG', -1)
 
 <img width="335" height="548" alt="Copie de Image initial" src="https://github.com/user-attachments/assets/1c41cb4b-4dba-4e3b-9085-44533e15e171" />
 
+Notre objectif est de séparer la pièce du fond. Ici, les pièces sont en métal gris sur un fond blanc : la couleur n'apporte rien, seule la luminosité les distingue. De plus, la méthode d'Otsu utilisée à l'étape suivante exige une image à un seul canal. Cette methode presente aussi c'est limite deux couleurs très différentes peuvent donner le même gris. Si l'objet et le fond ont la même luminosité mais des couleurs différentes, cette étape fait perdre l'information utile. Il est ainsi possible que cette methode ne fonctionne pas lors de la mise en place sur la maquette.
 
 
 
+```python
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+```
 
+
+<img width="345" height="613" alt="Copie de Copie de Image initial" src="https://github.com/user-attachments/assets/afa2db42-8d12-4066-829a-1333442d2ff3" />
 
 
 
