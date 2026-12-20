@@ -105,7 +105,7 @@ Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins 
 
 - `black_image` - Nom de la variable ou la matrice est enregistre 
 - `np.zeros_like` - Est decompose avec `np` comme on utilise la bliblotheque _numpy_ ; `zeros` « zéros », donc une matrice remplie de 0 ; `like` « comme », donc à l'image de la matrice donnée en argument.
-- `image` - Un exemple
+- `image` - Un exemple de la taille de la matrice
 ```python
 black_image = np.zeros_like(image)
 ```
