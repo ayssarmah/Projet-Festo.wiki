@@ -61,7 +61,7 @@ On utilise ainsi la fonction suivante _threshold_ qui prends plusieurs arguments
 - **+** - Regroupe les deux fonctions
 - **cv2.THRESH_OTSU** - Active le calcul automatique de $T$ avec Otsu
 
-La fonction nous renvoie deux valeurs _ImageBinaire_ corresponds a l'image final binaire en noir et blanc, ainsi que _Seuil_ qui a ete determine par Otsu.
+La fonction nous renvoie deux valeurs _ImageBinaire_ corresponds a l'image final binaire en noir et blanc, ainsi que _Seuil_ le seuil qui a ete determine par Otsu.
 ```python
 Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 ```
