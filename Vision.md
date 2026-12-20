@@ -110,4 +110,6 @@ Comme les deux pièces se touchent, elles forment une seule zone blanche, et `fi
 
 <img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/ea789cff-2125-4933-b862-0639ce2ecad3" />
 
-
+## Source
+[Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
+[Tuto OpenCV Python #3- Dessiner (Lignes, Rectangle, Cercle et Texte)](https://youtu.be/VxoeM1ztAOY?si=3n-qxKWPVabdWFya)
