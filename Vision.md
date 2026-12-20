@@ -54,14 +54,14 @@ L'objectif est que ce seuille se placent exactement entre deux pics (trait rouge
 
 On utilise ainsi la fonction suivante _threshold_ qui prends plusieurs arguments
 
-- **gray** - L'image en monochrome
-- **0** - Le seuil, on utilise Otsu donc on renseigne 0
-- **255** - La couleurs des pixel que l'on voudra afficher
-- **cv2.THRESH_BINARY** - C'est le mode il decide de la valeur de sortie par rapport au seuil. Si valeur $pixel > T$ alors $255 (Blanc)$ et inversement $pixel < T$ alors $0 (Noir)$
-- **+** - Regroupe les deux fonctions
-- **cv2.THRESH_OTSU** - Active le calcul automatique de $T$ avec Otsu
+- `gray` - L'image en monochrome
+- `0` - Le seuil, on utilise Otsu donc on renseigne 0
+- `255` - La couleurs des pixel que l'on voudra afficher
+- `cv2.THRESH_BINARY` - C'est le mode il decide de la valeur de sortie par rapport au seuil. Si valeur $pixel > T$ alors $255 (Blanc)$ et inversement $pixel < T$ alors $0 (Noir)$
+- `+` - Regroupe les deux fonctions
+- `cv2.THRESH_OTSU` - Active le calcul automatique de $T$ avec Otsu
 
-La fonction nous renvoie deux valeurs _ImageBinaire_ corresponds a l'image final binaire en noir et blanc, ainsi que _Seuil_ le seuil qui a ete determine par Otsu.
+La fonction nous renvoie deux valeurs `ImageBinaire` corresponds a l'image final binaire en noir et blanc, ainsi que `Seuil` le seuil qui a ete determine par Otsu.
 ```python
 Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 ```
