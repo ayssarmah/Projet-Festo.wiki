@@ -101,9 +101,14 @@ print(contours[0].shape)    # (N, 1, 2)
 
 #### 2.2.2 Representations des contours
 
-Les coordonnées sont exprimées en pixels, avec pour origine le **coin haut-gauche** de l'image : $x$ augmente vers la droite et $y$ vers le bas.
+Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins il encore enregistrer sous la forme de matrice pour les afficher visuelement, on commence par crée une image. Le meilleur moyen de faire cela est crée une matrice de taille identique a celle de l'image initial, on assigne zero pour l'ensemble de la matrice cela nous donne une image noir
 
-Comme les deux pièces se touchent, elles forment une seule zone blanche, et `findContours` renvoie donc un seul contour pour les deux. Les reflets et la texture du métal peuvent aussi produire de petits contours parasites : ce sont eux que nous filtrerons à l'étape suivante grâce à l'aire.
+- `black_image` - Nom de la variable ou la matrice est enregistre 
+- `np.zeros_like` - Est decompose avec `np` comme on utilise la bliblotheque _numpy_ ; `zeros` « zéros », donc une matrice remplie de 0 ; `like` « comme », donc à l'image de la matrice donnée en argument.
+- `image` - Un exemple
+```python
+black_image = np.zeros_like(image)
+```
 
 <img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/ea789cff-2125-4933-b862-0639ce2ecad3" />
 
