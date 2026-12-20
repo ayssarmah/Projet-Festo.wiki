@@ -52,7 +52,7 @@ L'objectif est que ce seuille se placent exactement entre deux pics (trait rouge
 
 <img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/7cc9f001-0cc9-4f16-893e-7f34890894c6" />
 
-On utilise ainsi la fonction suivante 
+On utilise ainsi la fonction suivante _threshold_
 ```python
 _, th2 = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 ```
