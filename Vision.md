@@ -70,8 +70,6 @@ Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH
 
 ### 2.1 Détection des contours
 
-#### 2.1.4 Détection des contours
-
 Nous avons maintenant une image binaire où chaque pixel vaut 0 ou 255, mais pour l'ordinateur ce n'est encore qu'un tableau de pixels. Pour pouvoir encadrer la pièce, il faut des **coordonnées** : l'objectif de cette étape est de passer d'une image à des données exploitables (une aire, un rectangle, un centre).
 
 La fonction `findContours` parcourt l'image binaire et repère les **frontières** entre les zones blanches et les zones noires. Pour chaque zone blanche, elle renvoie la liste des points $(x, y)$ de son bord, en pixels.
@@ -81,8 +79,7 @@ Cette fonction cherche des **formes blanches sur un fond noir**. Or avec `THRESH
 ```python
 Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
 ```
-
-<!-- Insérer ici l'image binaire inversée (pièces en blanc) -->
+<img width="600" height="452" alt="Image_screenshot_20 12 2026" src="https://github.com/user-attachments/assets/d74f1c31-bfa7-4276-8b8e-08aeac33e795" />
 
 On utilise ensuite la fonction `findContours`, qui prend trois arguments :
 
@@ -111,6 +108,6 @@ Les coordonnées sont exprimées en pixels, avec pour origine le **coin haut-gau
 
 Comme les deux pièces se touchent, elles forment une seule zone blanche, et `findContours` renvoie donc un seul contour pour les deux. Les reflets et la texture du métal peuvent aussi produire de petits contours parasites : ce sont eux que nous filtrerons à l'étape suivante grâce à l'aire.
 
-<!-- Insérer ici l'image des contours tracés avec drawContours -->
+<img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/ea789cff-2125-4933-b862-0639ce2ecad3" />
 
 
