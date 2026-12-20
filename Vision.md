@@ -76,11 +76,11 @@ La fonction `findContours` parcourt l'image binaire et repère les **frontières
 
 On utilise la fonction _findContours_, qui prend trois arguments :
 
-- **ImageBinaire** - L'image binaire dans laquelle on cherche les formes
-- **cv2.RETR_EXTERNAL** - Le mode de récupération des contours : on ne garde que le contour extérieur de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés.
-- **cv2.CHAIN_APPROX_SIMPLE** - La méthode d'approximation : on ne garde que les points utiles. Un côté droit est décrit par 2 points au lieu de plusieurs centaines
+- 'ImageBinaire' - L'image binaire dans laquelle on cherche les formes
+- 'cv2.RETR_EXTERNAL' - Le mode de récupération des contours : on ne garde que le contour extérieur de chaque forme. Les contours intérieurs (reflets, rayures) sont ignorés.
+- 'cv2.CHAIN_APPROX_SIMPLE' - La méthode d'approximation : on ne garde que les points utiles. Un côté droit est décrit par 2 points au lieu de plusieurs centaines
 
-La fonction nous renvoie deux valeurs : _contours_ qui correspond à l'ensemble des contours détectés, et _hierarchie_ la hiérarchie des contours, que nous n'utilisons pas.
+La fonction nous renvoie deux valeurs : 'contours' qui correspond à l'ensemble des contours détectés, et 'hierarchie' la hiérarchie des contours, que nous n'utilisons pas.
 
 ```python
 contours, hierarchie = cv2.findContours(ImageBinaire, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
