@@ -126,9 +126,10 @@ Les dimensions sont represente de la maniere suivante sur OpenCV :
 ```python
 cv2.drawContours(black_image, contours, -1, (0, 255, 0), 2)
 ```
-On obtient ainsi l'image suivante avec les contours de la piece 
 
-<img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/5f5555a8-4982-4e40-8160-815c7f5dd13c" />
+<img width="471" height="666" alt="Copie de Copie de Image initial(4)" src="https://github.com/user-attachments/assets/7a054217-565e-494c-a8d2-4299cbf06f8b" />
+
+#### 2.2.3 Filtrage du bruit
 
 Neamoins l'image comporte des bruits cela peut etre corriger avec des calculs d'aire en specifiant que l'on ne souhaite garder les aires superieur a une certaine valeurs ainsi on supprime tous les probleme precedement detecter 
 
@@ -155,9 +156,6 @@ for c in contours:
 
 <img width="469" height="352" alt="Image_screenshotwW_20 12 2026" src="https://github.com/user-attachments/assets/85a38f3d-6e9a-4a23-b8dc-148adf5772ff" />
 
-
-
-<img width="471" height="666" alt="Copie de Copie de Image initial(4)" src="https://github.com/user-attachments/assets/7a054217-565e-494c-a8d2-4299cbf06f8b" />
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
