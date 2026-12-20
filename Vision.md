@@ -24,8 +24,6 @@ Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matr
 
 Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 0 a 255, et $m$ au nombres de pixel de l'image.
 
-Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _IMREAD_UNCHANGED = -1_
-
 $$
 I = \begin{pmatrix}
 B_1 & G_1 & R_1 \\
@@ -34,6 +32,9 @@ B_2 & G_2 & R_2 \\
 B_m & G_m & R_m
 \end{pmatrix}
 $$
+
+Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _IMREAD_UNCHANGED = -1_
+
 
 ```python
 image = cv2.imread('.../Metal.JPEG', -1)
