@@ -46,6 +46,10 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 #### 2.1.3 Seuillage
 
+```python
+_, th2 = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+```
+
 <img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
 
