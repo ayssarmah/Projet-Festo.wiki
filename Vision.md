@@ -1,5 +1,5 @@
 ## 1. Presentation
-#### Ah
+
 L'une des ameliorations possible de notre maquette est l'utilisation de capteur de couleurs, neamoins leurs prix reste eleve au environ de 300€ pour simuler des contraintes budgetaire importante, on decide d'utiliser un systeme alternatif, la meilleur option est l'utilisation d'une camera c'est le dispositif qui percoit les couleurs avec le meilleurs prix, et la detection se fera a l'aide d'un Rasberry Pi qui integrera un programme python. Cette configuration tres basique permet ainsi d'utiliser de tres nombreuse technologie. 
 
 _L'ensemble de cette partie a ete realise sans aucun cours_
@@ -16,6 +16,7 @@ Pour realiser l'esemble de processus on utilisera, [OpenCV](https://fr.wikipedia
  
 Cette etape est essentiel tous la suite du traitement en depends, nous avons actuellement une image comprehensible par un humains ou l'on arrive parfaitement a observe la piece et distinguer le fonds, un ordinateur n'as pas ce rainsonnement. Grace au differente alghorithme nous allons dissocie le fonds de l'lement principal ainsi l'alghorithme de detection de forme arrivera parfaitement a visualiser la piéce. 
 
+#### 2.1.1 Lecture
 
 OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red), on utilise la fonction _imread_ qui a ete concu pour charger les images initialement et on l'enregistre dans une variable, ainsi notre image et maintenant enregistre dans une matrice qui contient l'ensemble des pixel. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la facon dont elle sont enregistrer different. 
 
@@ -31,7 +32,7 @@ image = cv2.imread('.../Metal.JPEG', -1)
 
 <img width="335" height="548" alt="Copie de Image initial" src="https://github.com/user-attachments/assets/1c41cb4b-4dba-4e3b-9085-44533e15e171" />
 
-
+#### 2.1.2 Niveaux de gris
 
 Notre objectif est de séparer la pièce du fond. Ici, les pièces sont en métal gris sur un fond blanc : la couleur n'apporte rien, seule la luminosité les distingue. De plus, la méthode d'Otsu utilisée à l'étape suivante exige une image à un seul canal. Cette methode presente aussi c'est limite deux couleurs très différentes peuvent donner le même gris. Si l'objet et le fond ont la même luminosité mais des couleurs différentes, cette étape fait perdre l'information utile. Il est ainsi possible que cette methode ne fonctionne pas lors de sa mise en place sur la maquette.
 
@@ -42,6 +43,8 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 ```
 
 <img width="345" height="613" alt="Copie de Copie de Image initial" src="https://github.com/user-attachments/assets/afa2db42-8d12-4066-829a-1333442d2ff3" />
+
+#### 2.1.3 Seuillage
 
 <img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
