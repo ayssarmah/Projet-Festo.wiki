@@ -1,5 +1,5 @@
 ## 1. Presentation
-
+#### Ah
 L'une des ameliorations possible de notre maquette est l'utilisation de capteur de couleurs, neamoins leurs prix reste eleve au environ de 300€ pour simuler des contraintes budgetaire importante, on decide d'utiliser un systeme alternatif, la meilleur option est l'utilisation d'une camera c'est le dispositif qui percoit les couleurs avec le meilleurs prix, et la detection se fera a l'aide d'un Rasberry Pi qui integrera un programme python. Cette configuration tres basique permet ainsi d'utiliser de tres nombreuse technologie. 
 
 _L'ensemble de cette partie a ete realise sans aucun cours_
