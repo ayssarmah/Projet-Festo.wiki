@@ -26,6 +26,15 @@ Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 
 
 Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _IMREAD_UNCHANGED = -1_
 
+$$
+I = \begin{pmatrix}
+B_1 & G_1 & R_1 \\
+B_2 & G_2 & R_2 \\
+\vdots & \vdots & \vdots \\
+B_m & G_m & R_m
+\end{pmatrix}
+$$
+
 ```python
 image = cv2.imread('.../Metal.JPEG', -1)
 ```
