@@ -43,6 +43,7 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 <img width="345" height="613" alt="Copie de Copie de Image initial" src="https://github.com/user-attachments/assets/afa2db42-8d12-4066-829a-1333442d2ff3" />
 
+<img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
 
 
