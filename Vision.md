@@ -104,18 +104,24 @@ La variable `contours` est un tuple c'est un conteneur Python qui range plusieur
 - $1$ : une dimension imposée par OpenCV, sans utilité pour nous ;
 - $2$ : les coordonnées $(x, y)$ d'un point.
 
-```python
-print(len(contours))        # nombre de contours détectés
-print(contours[0].shape)    # (N, 1, 2)
-```
-
 #### 2.2.2 Representations des contours
 
 Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins il encore enregistrer sous la forme de matrice pour les afficher visuelement, on commence par crée une image. Le meilleur moyen de faire cela est crée une matrice de taille identique a celle de l'image initial, on assigne zero pour l'ensemble de la matrice cela nous donne une image noir
 
 - `black_image` - Nom de la variable ou la matrice est enregistre 
+
+$$
+N = \begin{pmatrix}
+0 & 0 & 0 \\
+0 & 0 & 0 \\
+\vdots & \vdots & \vdots \\
+0 & 0 & 0
+\end{pmatrix}
+$$
+
 - `np.zeros_like` - Est decompose avec `np` comme on utilise la bliblotheque _numpy_ ; `zeros` « zéros », donc une matrice remplie de 0 ; `like` « comme », donc à l'image de la matrice donnée en argument.
 - `image` - Un exemple de la taille de la matrice
+
 ```python
 black_image = np.zeros_like(image)
 ```
