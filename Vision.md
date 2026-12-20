@@ -110,20 +110,54 @@ Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins 
 black_image = np.zeros_like(image)
 ```
 
-Nous avons donc notre matrice vierge et l'ensemble des coordonées des points qui correspondent au contour. La derniere etape consiste a ecrire une nouvelle valeurs sur les coordonees des contours. Ainsi on obtiendra une representation du contours
+Nous avons donc notre matrice vierge et l'ensemble des coordonées des points qui correspondent au contour. La derniere etape consiste a ecrire une nouvelle valeurs sur les coordonees des contours. Ainsi on obtiendra une representation du contours.
+
+Les dimensions sont represente de la maniere suivante sur OpenCV :
+
+<img width="348" height="295" alt="Copie de Cospie de Image initial(5)" src="https://github.com/user-attachments/assets/c7a8f852-eb64-424e-bfea-5fe01a94211f" />
+
 
 - `black_image` - l'image noire créée avec np.zeros_like l'image sur laquelle on dessine
 - `contours` - le tuple de matrices de findContours quels contours on dessine
 - `-1` - un entier combien on en dessine
-- `(0, 255, 0)` - un tuple de 3 valeurs la couleur, en BGR
+- `(0, 255, 0)` - un tuple de 3 valeurs la couleur, en BGR, cela corresponds a des trait vert
 - `2` - un entier l'épaisseur du trait, en pixels
 
 ```python
 cv2.drawContours(black_image, contours, -1, (0, 255, 0), 2)
 ```
+On obtient ainsi l'image suivante avec les contours de la piece 
+
+<img width="469" height="352" alt="Image_scsreenshot_20 12 2026" src="https://github.com/user-attachments/assets/5f5555a8-4982-4e40-8160-815c7f5dd13c" />
+
+Neamoins l'image comporte des bruits cela peut etre corriger avec des calculs d'aire en specifiant que l'on ne souhaite garder les aires superieur a une certaine valeurs ainsi on supprime tous les probleme precedement detecter 
+
+On determine un seuil d'aire a 8000 cela permet de garder la pieces sont aire est bien plus importante et de supprimer le bruit
+
+$$
+A = \frac{1}{2}\left|\sum_{i=1}^{N} \left(x_i \, y_{i+1} - x_{i+1} \, y_i\right)\right|
+$$
+
+- `SEUIL_AIRE = 5000` - un entier : l'aire minimale d'un contour pour être gardé, en pixels carrés. Un contour plus petit est considéré comme du bruit
+- `grands = []` - une liste vide : elle recevra les contours gardés. On crée une nouvelle liste car contours est un tuple, donc non modifiable
+- `for c in contours:` - une boucle : elle parcourt les contours un par un, et à chaque tour c désigne un seul contour (une matrice de forme $(N, 1, 2)$)
+- if `cv2.contourArea(c) > SEUIL_AIRE:` - un test : contourArea calcule l'aire du contour c en pixels carrés, et la ligne suivante n'est exécutée que si cette aire dépasse SEUIL_AIRE
+- `grands.append(c)` - ajoute le contour c à la fin de la liste grands, uniquement s'il a passé le test
+
+```python
+SEUIL_AIRE = 8000
+grands = []
+for c in contours:
+    if cv2.contourArea(c) > SEUIL_AIRE:
+        grands.append(c)
+```
+
+
+<img width="469" height="352" alt="Image_screenshotwW_20 12 2026" src="https://github.com/user-attachments/assets/85a38f3d-6e9a-4a23-b8dc-148adf5772ff" />
+
+
 
 <img width="471" height="666" alt="Copie de Copie de Image initial(4)" src="https://github.com/user-attachments/assets/7a054217-565e-494c-a8d2-4299cbf06f8b" />
-
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
