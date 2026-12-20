@@ -59,17 +59,3 @@ _, th2 = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
 <img width="354" height="500" alt="Copie de Copie de Image initial(2)" src="https://github.com/user-attachments/assets/c971ef6c-4729-4e31-be8c-7b7dbbcb3fd5" />
 
-
-
-
-
-
-
-# Configuration de la camera
-//Recherche sur le reseau 
-//Config IP 
-//Recuperation du flux video avec RSTP
-
-<img alt="image" src="https://github.com/user-attachments/assets/795642ec-e505-4f25-81e4-0682f6fc10ea" />
-
-<img alt="image" src="https://github.com/user-attachments/assets/9dfc1c20-1024-4858-85b9-aeffebe4fba8" />
