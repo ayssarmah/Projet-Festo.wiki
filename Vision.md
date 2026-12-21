@@ -233,6 +233,10 @@ On va selectionner la plus grande aire avant de donner a la fonction `boundingRe
 plus_grand = max(grands, key=cv2.contourArea)
 x, y, w, h = cv2.boundingRect(plus_grand)
 ```
+
+<img width="469" height="352" alt="Image_screegfnshot_21 12 2026" src="https://github.com/user-attachments/assets/4eaa9cf2-6a78-4407-8fd9-77302681c889" />
+
+
 Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
