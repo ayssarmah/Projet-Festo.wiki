@@ -188,8 +188,37 @@ Ainsi grace a c'est quatre point on pourra determiner un rectangle autour de la 
 - `grands` - La variable depuis laquelle on souhaite utiliser les valeurs pour appliquer le trie des valeurs.
 
 ```python
-x, y, w, h = cv2.boundingRect(grands)
+x, y, w, h = cv2.boundingRect(grands[0])
 ```
+
+On a donc les coordonees de tous les points il faut juste tracer le rectangle.
+
+#### 2.3.2 Tracage du rectangle
+
+
+On a donc les coordonees de tous les points il faut juste tracer le rectangle.Le meilleur moyen est de decomposer en quatre ligne le triangle. Que l'on va dessiner independament. On utilisera la fonction `line` pour tracer les lignes. 
+
+- `image` - Ou l'on souhaite dessiner notre ligne
+- `(x, y)` - Le point de depart 
+- `(x + w, y)` - Le point d'arriver
+- `(255, 0, 0)` - La couleurs du trait
+- `5` - L'eppaiseur de notre trait
+
+```python
+cv2.line(image, (x, y),         (x + w, y),     (255, 0, 0), 5)  # haut
+cv2.line(image, (x + w, y),     (x + w, y + h), (255, 0, 0), 5)  # droite
+cv2.line(image, (x + w, y + h), (x, y + h),     (255, 0, 0), 5)  # bas
+cv2.line(image, (x, y + h),     (x, y),         (255, 0, 0), 5)  # gauche
+```
+On obtient ainsi l'image suivante
+
+<img width="469" height="352" alt="Image_screenshot_21 12 2026" src="https://github.com/user-attachments/assets/61c1dda3-cd68-43e9-98eb-13cdb829ab98" />
+
+<img width="469" height="352" alt="Image_screendqsdshot_21 12 2026" src="https://github.com/user-attachments/assets/6adbad8f-9b83-4aa9-8b73-9c0b7503db29" />
+
+On observe que notre rectangle encadre une petit zone et a la plus petit aire du rectangle pour corriger cela on applique un filtre
+
+#### 2.3.3 Application d'un filtre
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
