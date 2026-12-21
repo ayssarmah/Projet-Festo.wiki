@@ -176,6 +176,13 @@ for c in contours:
 
 #### 2.3.1 Determinations des coordonées
 
+Nous avons precedement determine les coordonees de l'ensemble des points avec la fonction `findContours`, cette detection comportait de nombreux bruit, qui on ete supprime grace a un filtre le resultat de notre detection avec le filtre est donc enregistre dans la variable 'grands'
+
+
+```python
+plus_grand = max(grands, key=cv2.contourArea)
+x, y, w, h = cv2.boundingRect(plus_grand)
+```
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
