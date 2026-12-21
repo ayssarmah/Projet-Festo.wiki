@@ -182,6 +182,10 @@ Pour tracer ce rectangle il nous faut selectionner les points quatre cote du rec
 
 <img width="571" height="465" alt="Copie de Copie de Copie de ImagedadQS initial(3)" src="https://github.com/user-attachments/assets/8f33ae47-f646-4467-a7ef-e815cd766c37" />
 
+Ainsi grace a c'est quatre point on pourra determiner un rectangle autour de la piece. Pour effectuer ce trie on utilise la fonction `boundingRect` qui recupere les valeurs que l'on souahite dans la matrice qui est contenue dans la fonction `grands`.
+
+- `x, y, w, h` - Les 4 points $x_{min}$, $x_{max}$, $y_{min}$ et $y_{max}$.
+- `grands` - La variable depuis laquelle on souhaite utiliser les valeurs pour appliquer le trie des valeurs.
 
 ```python
 x, y, w, h = cv2.boundingRect(grands)
