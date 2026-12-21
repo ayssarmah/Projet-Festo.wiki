@@ -243,6 +243,45 @@ Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 ### 2.4 Idendification de la couleurs
 
+```python
+COULEURS = {
+    "rouge":  [((0, 70, 51), (10, 255, 255)), ((170, 70, 51), (180, 255, 255))],
+    "orange": [((11, 70, 51), (22, 255, 255))],
+    "jaune":  [((23, 70, 51), (33, 255, 255))],
+    "vert":   [((34, 70, 51), (85, 255, 255))],
+    "bleu":   [((90, 70, 51), (130, 255, 255))],
+    "violet": [((131, 70, 51), (169, 255, 255))],
+    "noir":   [((0, 0, 0),    (180, 255, 50))],
+    "gris":   [((0, 0, 51),   (180, 69, 200))],
+    "blanc":  [((0, 0, 201),  (180, 69, 255))],
+}
+
+def trouver_couleur(image_hsv, masque_piece):
+    meilleur_nom, meilleur_nb = "inconnue", 0
+    for nom, plages in COULEURS.items():
+        masque = np.zeros_like(masque_piece)
+        for bas, haut in plages:
+            masque = cv2.bitwise_or(masque, cv2.inRange(image_hsv, np.array(bas), np.array(haut)))
+        masque = cv2.bitwise_and(masque, masque_piece)     # seulement dans la pièce
+        nb = cv2.countNonZero(masque)
+        if nb > meilleur_nb:
+            meilleur_nom, meilleur_nb = nom, nb
+    return meilleur_nom
+
+# --- utilisation ---
+image_hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+for c in grands:
+    masque_piece = np.zeros_like(gray)
+    cv2.drawContours(masque_piece, [c], -1, 255, -1)       # contour rempli
+    couleur = trouver_couleur(image_hsv, masque_piece)
+
+    x, y, w, h = cv2.boundingRect(c)
+    print(couleur)
+    cv2.putText(image, couleur, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 3, (255, 0, 0), 5)
+```
+
+
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
