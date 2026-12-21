@@ -243,8 +243,8 @@ Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 ### 2.4 Idendification de la couleurs
 
+<img width="347" height="347" alt="Triangulo_HSV(1)" src="https://github.com/user-attachments/assets/d9c86a48-1289-4cd2-960e-644efb261b89" />
 
-![](https://commons.wikimedia.org/wiki/Special:Redirect/page/1302915)
 
 
 ```python
