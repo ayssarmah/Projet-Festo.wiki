@@ -216,9 +216,17 @@ On obtient ainsi l'image suivante
 
 <img width="469" height="352" alt="Image_screendqsdshot_21 12 2026" src="https://github.com/user-attachments/assets/6adbad8f-9b83-4aa9-8b73-9c0b7503db29" />
 
-On observe que notre rectangle encadre une petit zone et a la plus petit aire du rectangle pour corriger cela on applique un filtre
+On observe que notre rectangle encadre une petit zone et a la plus petit aire du rectangle pour corriger cela on applique un filtre.
 
 #### 2.3.3 Application d'un filtre
+
+On va selectionner la plus grande aire avant de donner a la fonction `boundingRect`
+
+
+```python
+plus_grand = max(grands, key=cv2.contourArea)
+x, y, w, h = cv2.boundingRect(plus_grand)
+```
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
