@@ -180,6 +180,9 @@ Nous avons precedement determine les coordonees de l'ensemble des points avec la
 
 Pour tracer ce rectangle il nous faut selectionner les points quatre cote du rectangle. On cherche donc $x_{min}$, $x_{max}$, $y_{min}$ et $y_{max}$.
 
+<img width="571" height="465" alt="Copie de Copie de Copie de ImagedadQS initial(3)" src="https://github.com/user-attachments/assets/8f33ae47-f646-4467-a7ef-e815cd766c37" />
+
+
 ```python
 x, y, w, h = cv2.boundingRect(grands)
 ```
