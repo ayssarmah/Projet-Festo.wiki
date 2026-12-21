@@ -241,6 +241,7 @@ Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
+### 2.4 Idendification de la couleurs
 
 
 ## Source
