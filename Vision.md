@@ -172,6 +172,13 @@ for c in contours:
 
 <img width="469" height="352" alt="Image_screenshotwW_20 12 2026" src="https://github.com/user-attachments/assets/85a38f3d-6e9a-4a23-b8dc-148adf5772ff" />
 
+### 2.3 Encadrement des pieces
+
+#### 2.3.1 Determinations des coordonées
+
+
+
+
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
