@@ -220,13 +220,20 @@ On observe que notre rectangle encadre une petit zone et a la plus petit aire du
 
 #### 2.3.3 Application d'un filtre
 
-On va selectionner la plus grande aire avant de donner a la fonction `boundingRect`
+On va selectionner la plus grande aire avant de donner a la fonction `boundingRect` ainsi on ne gardera que la plus grande partie qui corresponds a la piece
 
+
+- `plus_grand` - la variable qui reçoit le résultat : le contour d'aire maximale
+- `max` - la fonction Python qui renvoie le plus grand élément d'une collection
+- `grands` - la liste des contours gardés par le filtre, où `max` cherche
+- `key=` - l'argument qui indique selon quel critère comparer les éléments
+- `cv2.contourArea` - la fonction qui calcule l'aire d'un contour, donnée sans parenthèses : c'est `max` qui l'appelle sur chaque contour
 
 ```python
 plus_grand = max(grands, key=cv2.contourArea)
 x, y, w, h = cv2.boundingRect(plus_grand)
 ```
+Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
@@ -242,3 +249,8 @@ x, y, w, h = cv2.boundingRect(plus_grand)
 [numpy.zeros_like](https://numpy.org/doc/2.2/reference/generated/numpy.zeros_like.html)
 
 [IMREAD_UNCHANGED = -1](https://docs.opencv.org/4.5.1/d6/d87/imgcodecs_8hpp.html)
+
+[max(..., key=...)](https://docs.python.org/3/builtins/functions.html#max)
+
+[cv2.contourArea)](https://docs.opencv.org/4.13.0/dd/d49/tutorial_py_contour_features.html)
+
