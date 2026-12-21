@@ -177,6 +177,7 @@ for c in contours:
 #### 2.3.1 Determinations des coordonées
 
 
+<img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
 
 
