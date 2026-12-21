@@ -243,6 +243,10 @@ Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 ### 2.4 Idendification de la couleurs
 
+
+![](https://commons.wikimedia.org/wiki/Special:Redirect/page/1302915)
+
+
 ```python
 COULEURS = {
     "rouge":  [((0, 70, 51), (10, 255, 255)), ((170, 70, 51), (180, 255, 255))],
