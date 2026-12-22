@@ -279,7 +279,7 @@ COULEURS = {
 
 ```
 
-#### 2.4.1 La recherche de couleur
+#### 2.4.1 La fonction de recherche de couleur
 
 ```python
 
@@ -295,17 +295,19 @@ def trouver_couleur(image_hsv, masque_piece):
             meilleur_nom, meilleur_nb = nom, nb
     return meilleur_nom
 
-# --- utilisation ---
-image_hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+```
+
+#### 2.4.1 Application
+
+```python
+
+image_hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV) #Convertie de BGR vers HSV
 
 for c in grands:
-    masque_piece = np.zeros_like(gray)
+    masque_piece = np.zeros_like(gray) 
     cv2.drawContours(masque_piece, [c], -1, 255, -1)       # contour rempli
     couleur = trouver_couleur(image_hsv, masque_piece)
 
-    x, y, w, h = cv2.boundingRect(c)
-    print(couleur)
-    cv2.putText(image, couleur, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 3, (255, 0, 0), 5)
 ```
 
 
