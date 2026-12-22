@@ -243,9 +243,26 @@ Apres cela on obtient donc un cadre parfait autour de notre piece.
 
 ### 2.4 Idendification de la couleurs
 
+Nous avons maintenant grace au precedent processus parfaitement identifier la piece dans notre environement, il ne reste plus qu'a determine la couleur.
+
+#### 2.4.1 Le dictionnaire
+
+OpenCV utilise le format de couleur BGR (Blue, Green, Red) neamoins l'incoveneint est qu'il integre toute les composante de l'image, en fonction de la luminosite la couleurs detecte peut etre differente, on utilise donc le format HSV (Hue, Saturation, Value) cela permet de decomposer l'image est ainsi d'isoler la couleurs de parametre qui peuvent la perturber comme la luminosite. 
+
+Il est represnete de la maniere suivante : 
+
 <img width="347" height="347" alt="Triangulo_HSV(1)" src="https://github.com/user-attachments/assets/d9c86a48-1289-4cd2-960e-644efb261b89" />
 
+- **Hue** - Corresponds a la teinte de la piece est donc la couleurs c'est ce parametre qui va nous interesse pour la detection
 
+- **Saturation** - correspond à l'intensité de la couleur, c'est-à-dire à son écart avec le gris. Elle varie de 0 à 255 : 0 donne un gris (ou du blanc ou du noir), 255 une couleur pure et vive. Elle permet d'écarter les pixels ternes, dont la teinte n'est pas fiable.
+
+- **Value** - correspond à la luminosité du pixel. Elle varie de 0 à 255 : 0 donne du noir, 255 un pixel à sa luminosité maximale. C'est le seul canal qui change quand l'éclairage varie, ce qui permet de reconnaître une même couleur à l'ombre ou en pleine lumière.
+
+La premiere etape consiste a cree un dictionaire dans notre code qui va corresspondre a de tres nombreuse couleurs.
+
+On declare notre dictionaire `COULEURS` qui va contenir deux informations $(H_{max}, S_{max}, V_{max})$ et $(H_{min}, S_{min}, V_{min})$
+C'est la plage de une couleurs qui est compose de 2 tuples d'entier. Le rouge est une exception il contient 2 plages, la teinte etant represente par un angle de 180° le rouge est donc entre le debut et la fin.
 
 ```python
 COULEURS = {
@@ -259,6 +276,12 @@ COULEURS = {
     "gris":   [((0, 0, 51),   (180, 69, 200))],
     "blanc":  [((0, 0, 201),  (180, 69, 255))],
 }
+
+```
+
+#### 2.4.1 La recherche de couleur
+
+```python
 
 def trouver_couleur(image_hsv, masque_piece):
     meilleur_nom, meilleur_nb = "inconnue", 0
