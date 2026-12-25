@@ -332,7 +332,36 @@ for c in grands:
 
 ```
 
+#### 2.4.2 Amélioration 
+
+Pour faciliter les tests, on ajoute pour l'utilisateur un choix de la couleur qui va sélectionner le fichier correspondant à chaque couleur.
+
+```python
+choix = input("Couleur? ").lower()
+
+if choix == "jaune":
+    chemin = "/Jaune.JPEG"
+elif choix == "rouge":
+    chemin = "/Rouge.JPEG"
+elif choix == "violet":
+    chemin = "/Violet.JPEG"
+elif choix == "gris":
+    chemin = "/Metal.JPEG"
+elif choix == "noir":
+    chemin = "/Noir.JPEG"
+elif choix == "bleu":
+    chemin = "Bleu.JPEG"
+elif choix == "vert":
+    chemin = "Vert.JPEG"
+else:
+    print("Choix invalide !")
+    exit()
+```
+
+
 ### 2.5 Essai avec un fond blanc
+
+
 
 
 
