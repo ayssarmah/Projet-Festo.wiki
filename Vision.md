@@ -283,6 +283,18 @@ COULEURS = {
 
 Le programme ne connaît pas la couleur de la pièce. On crée une fonction qui va fonctionner de la manière suivante : elle va analyser l'ensemble des pixels de la zone où la pièce est détectée. Elle va ensuite comparer la couleur de chaque pixel de l'image avec celles de la bibliothèque. Ainsi, la couleur présente dans le plus grand nombre de pixels et correspondant à une couleur contenue dans la bibliothèque sera considérée comme la couleur de notre pièce.
 
+* `def trouver_couleur(image_hsv, masque_piece):` - Définit la fonction en prenant deux paramètres : l'image convertie en espace HSV (`image_hsv`) et le masque noir et blanc de la pièce isolée (`masque_piece`).
+* `meilleur_nom, meilleur_nb = "inconnue", 0` - Initialise deux variables pour garder en mémoire la meilleure correspondance trouvée jusqu'ici (aucun nom connu et 0 pixel compté par défaut).
+* `for nom, plages in COULEURS.items():` - Parcourt un par un chaque élément du dictionnaire `COULEURS`, en récupérant son nom (ex: `"rouge"`) et sa liste de plages HSV (`plages`).
+* `masque = np.zeros_like(masque_piece)` - Crée une image entièrement noire (remplie de zéros) de la même taille que `masque_piece` pour y accumuler les pixels correspondant à la couleur en cours de test.
+* `for bas, haut in plages:` - Boucle sur chaque paire de seuils `(bas, haut)` associée à la couleur testée (utile notamment pour le rouge qui possède deux plages distinctes).
+* `masque = cv2.bitwise_or(masque, cv2.inRange(image_hsv, np.array(bas), np.array(haut)))` - `cv2.inRange` repère en blanc les pixels de `image_hsv` compris entre `bas` et `haut` (convertis en tableaux NumPy). `cv2.bitwise_or` fusionne ensuite ce résultat avec le `masque` précédent pour additionner les différentes plages d'une même couleur.
+* `masque = cv2.bitwise_and(masque, masque_piece)` - Applique un « ET logique » entre le masque de couleur et le masque de la pièce. Seuls les pixels blancs présents dans les deux masques sont conservés : cela permet d'ignorer le fond et de ne tester que l'intérieur de la pièce.
+* `nb = cv2.countNonZero(masque)` - Compte le nombre total de pixels non noirs (donc blancs) restants dans `masque`, ce qui donne la quantité de pixels de cette couleur dans la pièce.
+* `if nb > meilleur_nb:` - Vérifie si la couleur en cours de test a obtenu plus de pixels que la meilleure couleur enregistrée précédemment.
+* `meilleur_nom, meilleur_nb = nom, nb` - Si c'est le cas, met à jour le nom et le score de la couleur gagnante.
+
+
 ```python
 
 def trouver_couleur(image_hsv, masque_piece):
