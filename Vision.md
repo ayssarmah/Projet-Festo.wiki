@@ -402,7 +402,63 @@ On obtient des résultats qui ne sont absolument pas exploitables. Il va donc fa
 
 Cela est dû à nos seuils : nous analysons l'ensemble de l'image avec seulement deux seuils, alors qu'elle contient bien plus de nuances.
 
-### 2.3 Améliorations du programme
+### 2.6 Améliorations du programme
+```python
+# ============ PARTIE 3 : réglages (AJOUT) ============
+# Fenêtres de détection : (X1, Y1, X2, Y2), à placer là où une pièce se pose
+FENETRES = {
+    "A": (395, 485, 485, 545),
+    "B": (552, 480, 645, 525),
+}
+SEUIL_DIFF = 30          # écart minimal (sur 255) pour qu'un pixel compte comme "changé"
+SEUIL_PRESENCE = 0.30    # part minimale de pixels changés pour dire "il y a une pièce"
+```
+
+```python
+# ============ PARTIE 4 : fonction d'analyse d'une fenêtre (AJOUT) ============
+def analyser_fenetre(image, vide, fenetre):
+    X1, Y1, X2, Y2 = fenetre
+    zone      = image[Y1:Y2, X1:X2]
+    zone_vide = vide[Y1:Y2, X1:X2]
+
+    # différence avec la fenêtre vide
+    difference = cv2.absdiff(cv2.GaussianBlur(zone, (7, 7), 0),
+                             cv2.GaussianBlur(zone_vide, (7, 7), 0))
+    gray = cv2.cvtColor(difference, cv2.COLOR_BGR2GRAY)
+    _, masque = cv2.threshold(gray, SEUIL_DIFF, 255, cv2.THRESH_BINARY)
+
+    # y a-t-il une pièce ?
+    taux = cv2.countNonZero(masque) / masque.size
+    if taux < SEUIL_PRESENCE:
+        return "aucune pièce", taux
+
+    # si oui, quelle couleur ? (sur les pixels qui ont changé, bords rognés)
+    masque = cv2.erode(masque, np.ones((5, 5), np.uint8))
+    zone_hsv = cv2.cvtColor(zone, cv2.COLOR_BGR2HSV)
+    return trouver_couleur(zone_hsv, masque), taux
+```
+
+```python
+image = cv2.imread('/home/ayssar/Bureau/Vision/reel3.png', -1)
+vide  = cv2.imread('/home/ayssar/Bureau/Vision/zone_vide.png', -1)
+
+# même taille automatiquement (recadrage commun, sans étirer)
+h = min(image.shape[0], vide.shape[0])
+l = min(image.shape[1], vide.shape[1])
+image = image[:h, :l]
+vide  = vide[:h, :l]
+```
+
+```python
+resultat = image.copy()
+for nom, fenetre in FENETRES.items():
+    couleur, taux = analyser_fenetre(image, vide, fenetre)
+    print(f"Fenêtre {nom} : {couleur} ({taux * 100:.0f} % de pixels changés)")
+
+    X1, Y1, X2, Y2 = fenetre
+    cv2.rectangle(resultat, (X1, Y1), (X2, Y2), (255, 0, 0), 2)
+    cv2.putText(resultat, f"{nom}: {couleur}", (X1, Y1 - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 2)
+```
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
