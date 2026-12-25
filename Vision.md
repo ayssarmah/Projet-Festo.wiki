@@ -378,6 +378,8 @@ Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de co
 
 <img width="694" height="520" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/e7308601-d3fc-46cc-a981-0ab7b868acda" />
 
+On obtient des résultats très concluants, avec très peu d'ambiguïtés. L'analyse HSV fonctionne parfaitement. Cette méthode d'analyse sera donc conservée.
+
 On applique notre code à notre maquette, qui présente un environnement complexe.
 
 <img width="500" height="279" alt="Contour_screeqwxnshot_25 12 2026" src="https://github.com/user-attachments/assets/140a83e1-2a5f-41b0-8c33-8c03018076d4" />
