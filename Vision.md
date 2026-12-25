@@ -363,7 +363,7 @@ else:
 
 Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces pour realiser un test, on obtient ainsi les resultat suivant 
 
-
+<iframe width="402" height="346" frameborder="0" scrolling="no" src="https://univsmb-my.sharepoint.com/personal/ayssar_mahjoub_etu_univ-smb_fr/_layouts/15/Doc.aspx?sourcedoc={e04a093f-b83f-402e-a3ac-82b9dc198872}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True"></iframe>
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
