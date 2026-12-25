@@ -58,7 +58,7 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 Cette étape est essentielle. Grâce à un algorithme, nous allons déterminer, à partir d'un seuil, si un pixel appartient à la pièce ou à l'arrière-plan. Pour déterminer ce seuil, on utilise la méthode d'Otsu. On part de l'image en niveaux de gris, à partir de laquelle on crée un histogramme représentant le nombre de pixels pour chaque niveau de gris. Cela permet d'obtenir une répartition. Grâce à la méthode d'Otsu, on détermine un seuil. Si la valeur de notre pixel est supérieure à celle du seuil, le pixel devient blanc ; dans le cas contraire, il devient noir. Ainsi, on obtient un seuil variable qui dépend de l'image analysée.
 
-L'objectif est que ce seuil se place exactement entre les deux pics (trait rouge). Ainsi, on obtient un seuil correct entre les pixels clairs et les pixels sombres.
+L'objectif est que ce seuil se place exactement entre les deux pics (trait rouge). Ainsi, on obtient un seuil correct entre les pixels clairs et les pixels sombres. [On utilise le code suivant pour générer ce graphique.](https://github.com/ayssarmah/Projet-Festo/blob/main/Test/otsu.py)
 
 <img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/7cc9f001-0cc9-4f16-893e-7f34890894c6" />
 
@@ -361,6 +361,8 @@ else:
 
 ### 2.5 Essaie
 
+#### 2.5.1 Détection des pièces 
+
 Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces (Grace a l'inteligence artificel) pour realiser un test, on obtient ainsi les resultat suivant 
 
 <img width="500" height="500" alt="Sans titre" src="https://github.com/user-attachments/assets/a2a48006-3719-4493-b23a-deaed2da472b" />
@@ -372,17 +374,23 @@ L'analyse de contours ainsi que la zone de la piece detecte est parfaite. Neamoi
 <img width="384" height="288" alt="Contour_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/6e1849c8-a7da-4e9f-81a9-0b9b4e3a3a89" />
 <img width="384" height="288" alt="Masque_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/0c7ad8c5-2ef2-45cf-984b-f478c5792f45" />
 
-On réalise des tests pour vérifier la pertinence de l'espace colorimétrique HSV. L'ensemble des tests nous donne la bonne couleur en sortie. Nous intégrons maintenant un test plus poussé.
+#### 2.5.2 Répartition colorimétrique en HSV
+
+On réalise des tests pour vérifier la pertinence de la colorimétrique HSV. L'ensemble des tests nous donne la bonne couleur en sortie. Nous intégrons maintenant un test plus poussé.
 
 Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de confiance du programme pour chaque couleur. Il permet ainsi d'évaluer le niveau de confiance du programme dans l'identification de la couleur de chaque pièce.[Le fichier Excel contenant les données](https://github.com/ayssarmah/Projet-Festo/blob/main/Documents/Test%20de%20r%C3%A9partition%20colorim%C3%A9trique%20HSV.xlsx)
 
 <img width="694" height="520" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/e7308601-d3fc-46cc-a981-0ab7b868acda" />
 
-Ce test a été réalisé pour vérifier la fiabilité de la détection HSV face aux variations d'éclairage sur la maquette. Les résultats montrent qu'en dessous de -20 % à -40 % de luminosité, la détection devient instable car les pixels passent sous le seuil du dictionnaire COULEURS et basculent dans la catégorie noir (notamment pour le gris et le violet). À l'inverse, en haute luminosité (de +0 % à +60 %), toutes les couleurs restent parfaitement fiables et stables, bien que le noir diminue légèrement en se rapprochant du gris. [L'utilisation du programme python suivant pour le test](https://github.com/ayssarmah/Projet-Festo/blob/main/Test/HSV%20variations%20d'%C3%A9clairage.py)
+#### 2.5.3 Fiabilité du HSV face aux variations d'éclairage
+
+Ce test a été réalisé pour vérifier la fiabilité de la détection HSV face aux variations d'éclairage sur la maquette. Les résultats montrent qu'en dessous de -20 % à -40 % de luminosité, la détection devient instable car les pixels passent sous le seuil du dictionnaire COULEURS et basculent dans la catégorie noir (notamment pour le gris et le violet). À l'inverse, en haute luminosité (de +0 % à +60 %), toutes les couleurs restent parfaitement fiables et stables, bien que le noir diminue légèrement en se rapprochant du gris. [L'utilisation du programme Python suivant pour effectuer le test.](https://github.com/ayssarmah/Projet-Festo/blob/main/Test/HSV%20variations%20d'%C3%A9clairage.py)
 
 <img width="1000" height="550" alt="Figure_1" src="https://github.com/user-attachments/assets/aa93ad4d-90f0-4b8d-ae13-d3075bef5134" />
 
 On obtient des résultats très concluants, avec très peu d'ambiguïtés. L'analyse HSV fonctionne parfaitement. Cette méthode d'analyse sera donc conservée.
+
+#### 2.5.4 Application
 
 On applique notre code à notre maquette, qui présente un environnement complexe.
 
