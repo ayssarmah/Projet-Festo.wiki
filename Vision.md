@@ -374,7 +374,7 @@ L'analyse de contours ainsi que la zone de la piece detecte est parfaite. Neamoi
 
 On réalise des tests pour vérifier la pertinence de l'espace colorimétrique HSV. L'ensemble des tests nous donne la bonne couleur en sortie. Nous intégrons maintenant un test plus poussé.
 
-Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de confiance du programme pour chaque couleur. Il permet ainsi d'évaluer le niveau de confiance du programme dans l'identification de la couleur de chaque pièce.
+Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de confiance du programme pour chaque couleur. Il permet ainsi d'évaluer le niveau de confiance du programme dans l'identification de la couleur de chaque pièce.[Le fichier Excel contenant les données](https://github.com/ayssarmah/Projet-Festo/blob/main/Documents/Test%20de%20r%C3%A9partition%20colorim%C3%A9trique%20HSV.xlsx)
 
 <img width="694" height="520" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/e7308601-d3fc-46cc-a981-0ab7b868acda" />
 
