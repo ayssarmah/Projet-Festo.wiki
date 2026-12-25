@@ -373,7 +373,7 @@ L'analyse de contours ainsi que la zone de la piece detecte est parfaite juste u
 <img width="384" height="288" alt="Masque_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/0c7ad8c5-2ef2-45cf-984b-f478c5792f45" />
 
 
-<img width="594" height="420" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
+<img width="794" height="620" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
 
 
 ## Source
