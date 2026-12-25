@@ -378,6 +378,10 @@ Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de co
 
 <img width="694" height="520" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/e7308601-d3fc-46cc-a981-0ab7b868acda" />
 
+Ce test a été réalisé pour vérifier la fiabilité de la détection HSV face aux variations d'éclairage sur la maquette. Les résultats montrent qu'en dessous de -20 % à -40 % de luminosité, la détection devient instable car les pixels passent sous le seuil du dictionnaire COULEURS et basculent dans la catégorie noir (notamment pour le gris et le violet). À l'inverse, en haute luminosité (de +0 % à +60 %), toutes les couleurs restent parfaitement fiables et stables, bien que le noir diminue légèrement en se rapprochant du gris. [L'utilisation du programme python suivant pour le test](https://github.com/ayssarmah/Projet-Festo/blob/main/Test/HSV%20variations%20d'%C3%A9clairage.py)
+
+<img width="1000" height="550" alt="Figure_1" src="https://github.com/user-attachments/assets/aa93ad4d-90f0-4b8d-ae13-d3075bef5134" />
+
 On obtient des résultats très concluants, avec très peu d'ambiguïtés. L'analyse HSV fonctionne parfaitement. Cette méthode d'analyse sera donc conservée.
 
 On applique notre code à notre maquette, qui présente un environnement complexe.
