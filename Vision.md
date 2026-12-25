@@ -376,7 +376,7 @@ On réalise des tests pour vérifier la pertinence de l'espace colorimétrique H
 
 Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de confiance du programme pour chaque couleur. Il permet ainsi d'évaluer le niveau de confiance du programme dans l'identification de la couleur de chaque pièce.
 
-<img width="794" height="620" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
+<img width="694" height="520" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/e7308601-d3fc-46cc-a981-0ab7b868acda" />
 
 On applique notre code à notre maquette, qui présente un environnement complexe.
 
