@@ -281,6 +281,8 @@ COULEURS = {
 
 #### 2.4.1 La fonction de recherche de couleur
 
+Le programme ne connaît pas la couleur de la pièce. On crée une fonction qui va fonctionner de la manière suivante : elle va analyser l'ensemble des pixels de la zone où la pièce est détectée. Elle va ensuite comparer la couleur de chaque pixel de l'image avec celles de la bibliothèque. Ainsi, la couleur présente dans le plus grand nombre de pixels et correspondant à une couleur contenue dans la bibliothèque sera considérée comme la couleur de notre pièce.
+
 ```python
 
 def trouver_couleur(image_hsv, masque_piece):
