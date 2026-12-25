@@ -361,14 +361,19 @@ else:
 
 ### 2.5 Essaie
 
-Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces pour realiser un test, on obtient ainsi les resultat suivant 
+Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces (Grace a l'inteligence artificel) pour realiser un test, on obtient ainsi les resultat suivant 
 
-<img width="469" height="352" alt="reel2" src="https://github.com/user-attachments/assets/7e310927-5be5-4cad-9024-a553b19f0a06" />
-<img width="469" height="352" alt="Image_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/b37e30b6-a830-4034-94c0-ace3d78b5c38" />
+<img width="500" height="500" alt="Sans titre" src="https://github.com/user-attachments/assets/a2a48006-3719-4493-b23a-deaed2da472b" />
+
+La piece avec c'est tres nombreuses couleurs est parfaitement analyse sans aucun probleme. 
+
+L'analyse de contours ainsi que la zone de la piece detecte est parfaite juste une petit ombre en bas mais qui reste negligable dans notre cas.
+
+<img width="384" height="288" alt="Contour_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/6e1849c8-a7da-4e9f-81a9-0b9b4e3a3a89" />
+<img width="384" height="288" alt="Masque_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/0c7ad8c5-2ef2-45cf-984b-f478c5792f45" />
 
 
-
-<img width="5946" height="4204" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
+<img width="594" height="420" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
 
 
 ## Source
