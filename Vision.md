@@ -1,28 +1,28 @@
-## 1. Presentation
+## 1. Présentation
 
-L'une des ameliorations possible de notre maquette est l'utilisation de capteur de couleurs, neamoins leurs prix reste eleve au environ de 300€ pour simuler des contraintes budgetaire importante, on decide d'utiliser un systeme alternatif, la meilleur option est l'utilisation d'une camera c'est le dispositif qui percoit les couleurs avec le meilleurs prix, et la detection se fera a l'aide d'un Rasberry Pi qui integrera un programme python. Cette configuration tres basique permet ainsi d'utiliser de tres nombreuse technologie. 
+L'une des améliorations possibles de notre maquette est l'utilisation de capteurs de couleurs. Néanmoins, leur prix reste élevé, aux environs de 300 €. Pour simuler des contraintes budgétaires importantes, on décide d'utiliser un système alternatif. La meilleure option est l'utilisation d'une caméra : c'est le dispositif qui permet de percevoir les couleurs au meilleur prix. La détection se fera à l'aide d'un Raspberry Pi qui intégrera un programme Python. Cette configuration très basique permet ainsi d'utiliser de très nombreuses technologies.
 
-_L'ensemble de cette partie a ete realise sans aucun cours_
+_L'ensemble de cette partie a été réalisé sans aucun cours._
 
 ## 2. Programme Python
 
-Pour commencer sachant que nous avons jamais utiliser c'est technologie nous allons uniquement traiter une image, nous passerons ensuite a la video. La detection de couleurs reste une operation avec une certaine complexite. Il est donc important de diviser en plusieurs etape chacun des processus. 
+Pour commencer, sachant que nous n'avons jamais utilisé ces technologies, nous allons uniquement traiter une image. Nous passerons ensuite à la vidéo. La détection de couleurs reste une opération d'une certaine complexité. Il est donc important de diviser chacun des processus en plusieurs étapes.
 
 <img width="430" height="520" alt="Image initial" src="https://github.com/user-attachments/assets/3c98dd84-76e6-4dd8-9c8e-2d835c43497a" />
 
-Pour realiser l'esemble de processus on utilisera, [OpenCV](https://fr.wikipedia.org/wiki/OpenCV) (Open Computer Vision) un outils spécialisée dans le traitement d'images en temps réel. Il propose une bibliotheque de tres nombreuses fonctions qui nous serons utile.
+Pour réaliser l'ensemble du processus, nous utiliserons [OpenCV](https://fr.wikipedia.org/wiki/OpenCV) (Open Computer Vision), un outil spécialisé dans le traitement d'images en temps réel. Il propose une bibliothèque de très nombreuses fonctions qui nous seront utiles.
 
 ### 2.1 Prétraitement de l’image
  
-Cette etape est essentiel tous la suite du traitement en depends, nous avons actuellement une image comprehensible par un humains ou l'on arrive parfaitement a observe la piece et distinguer le fonds, un ordinateur n'as pas ce rainsonnement. Grace au differente alghorithme nous allons dissocie le fonds de l'lement principal ainsi l'alghorithme de detection de forme arrivera parfaitement a visualiser la piéce. 
+Cette étape est essentielle pour toute la suite du traitement. Nous avons actuellement une image compréhensible par un humain, sur laquelle nous arrivons parfaitement à observer la pièce et à distinguer le fond. Un ordinateur n'a pas ce raisonnement. Grâce aux différents algorithmes, nous allons dissocier le fond de l'élément principal. Ainsi, l'algorithme de détection de formes arrivera à visualiser parfaitement la pièce.
 
 #### 2.1.1 Lecture
 
-OpenCV analyse les image en couleurs sous la forme BGR (Blue, Green, Red), on utilise la fonction `imread` qui a ete concu pour charger les images initialement et on l'enregistre dans une variable, ainsi notre image et maintenant enregistre dans une matrice qui contient l'ensemble des pixel. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la facon dont elle sont enregistrer different. 
+OpenCV analyse les images en couleurs sous la forme BGR (Blue, Green, Red). On utilise la fonction `imread`, qui a été conçue pour charger les images, et on enregistre le résultat dans une variable. Ainsi, notre image est maintenant enregistrée dans une matrice qui contient l'ensemble des pixels. Visuellement, l'image originale et l'image stockée en mémoire sont similaires. Mais la façon dont elles sont enregistrées diffère.
 
 Une matrice est un tableau de nombres rangés en lignes et en colonnes. Une matrice de taille $m \times n$ avec $m$ lignes et $n$ colonnes.
 
-Dans notre cas $n = 3$ pour les trois couleurs qui ont une valeurs qui varie de 0 a 255, et $m$ au nombres de pixel de l'image.
+Dans notre cas, $n = 3$ pour les trois couleurs, dont les valeurs varient de 0 à 255, et $m$ correspond au nombre de pixels de l'image.
 
 $$
 I = \begin{pmatrix}
@@ -33,7 +33,7 @@ B_m & G_m & R_m
 \end{pmatrix}
 $$
 
-Ainsi on a le code suivant, le -1 corresponds au seconds arguement de la fonction qui determine comment charger l'image dans notre cas on ne souhaite pas la modifier donc cela corresponds donc a _IMREAD_UNCHANGED = -1_
+Ainsi, on obtient le code suivant. Le -1 correspond au second argument de la fonction, qui détermine comment charger l'image. Dans notre cas, nous ne souhaitons pas la modifier : cela correspond donc à _IMREAD_UNCHANGED = -1_.
 
 
 ```python
@@ -44,9 +44,9 @@ image = cv2.imread('.../Metal.JPEG', -1)
 
 #### 2.1.2 Niveaux de gris
 
-Notre objectif est de séparer la pièce du fond. Ici, les pièces sont en métal gris sur un fond blanc : la couleur n'apporte rien, seule la luminosité les distingue. De plus, la méthode d'Otsu utilisée à l'étape suivante exige une image à un seul canal. Cette methode presente aussi c'est limite deux couleurs très différentes peuvent donner le même gris. Si l'objet et le fond ont la même luminosité mais des couleurs différentes, cette étape fait perdre l'information utile. Il est ainsi possible que cette methode ne fonctionne pas lors de sa mise en place sur la maquette.
+Notre objectif est de séparer la pièce du fond. Ici, les pièces sont en métal gris sur un fond blanc : la couleur n'apporte rien, seule la luminosité les distingue. De plus, la méthode d'Otsu utilisée à l'étape suivante exige une image à un seul canal. Cette méthode présente toutefois une limite : deux couleurs très différentes peuvent donner le même niveau de gris. Si l'objet et le fond ont la même luminosité, mais des couleurs différentes, cette étape fait perdre l'information utile. Il est donc possible que cette méthode ne fonctionne pas lors de sa mise en place sur la maquette.
 
-On utilise la fonction cvtColor qui prends deux argument en premier temps l'image au format BGR et le code de conversion `COLOR_BGR2GRAY`. Qui nous permet d'indiquer que l'on a une image BGR et que l'on souahite convertir en un seul canal. Et on enregistre le tous dans une variable `gray`
+On utilise la fonction `cvtColor`, qui prend deux arguments : l'image au format BGR, puis le code de conversion `COLOR_BGR2GRAY`. Ce dernier permet d'indiquer que l'on a une image BGR et que l'on souhaite la convertir en un seul canal. On enregistre ensuite le tout dans une variable `gray`.
 
 ```python
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -56,22 +56,22 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 #### 2.1.3 Seuillage
 
-C'est etape est essentiel grace a un alghortihme qui va determiner a partir d'un seuil si un pixel appartient a la piece ou a l'arriere plans. Pour determiner ce seuil on utilise la methode d'Otsu; on part de l'image en monochrome avec laquelle on crée un histogramme du niveaux de gris par rapport au nombre de pixel ainsi cela nous permet d'avoir une repartition, grace a Otsu on determine un seuil. Si la valeurs de notre pixel est superieur a celle du seuil le pixel est blanc ou noir et inversement. Ainsi on obtient un seuil variable qui depends de l'image analyse. 
+Cette étape est essentielle. Grâce à un algorithme, nous allons déterminer, à partir d'un seuil, si un pixel appartient à la pièce ou à l'arrière-plan. Pour déterminer ce seuil, on utilise la méthode d'Otsu. On part de l'image en niveaux de gris, à partir de laquelle on crée un histogramme représentant le nombre de pixels pour chaque niveau de gris. Cela permet d'obtenir une répartition. Grâce à la méthode d'Otsu, on détermine un seuil. Si la valeur de notre pixel est supérieure à celle du seuil, le pixel devient blanc ; dans le cas contraire, il devient noir. Ainsi, on obtient un seuil variable qui dépend de l'image analysée.
 
-L'objectif est que ce seuille se placent exactement entre deux pics (trait rouge) ainsi on aura un seuil correct entre les pixel claire et sombre.
+L'objectif est que ce seuil se place exactement entre les deux pics (trait rouge). Ainsi, on obtient un seuil correct entre les pixels clairs et les pixels sombres.
 
 <img width="640" height="480" alt="Figure_1" src="https://github.com/user-attachments/assets/7cc9f001-0cc9-4f16-893e-7f34890894c6" />
 
-On utilise ainsi la fonction suivante `threshold` qui prends plusieurs arguments
+On utilise ainsi la fonction suivante, `threshold`, qui prend plusieurs arguments :
 
 - `gray` - L'image en monochrome
 - `0` - Le seuil, on utilise Otsu donc on renseigne 0
-- `255` - La couleurs des pixel que l'on voudra afficher
-- `cv2.THRESH_BINARY` - C'est le mode il decide de la valeur de sortie par rapport au seuil. Si valeur $pixel > T$ alors $255 (Blanc)$ et inversement $pixel < T$ alors $0 (Noir)$
+- `255` - La couleur des pixels que l'on voudra afficher
+- `cv2.THRESH_BINARY` - C'est le mode qui décide de la valeur de sortie par rapport au seuil. Si la valeur du pixels est $pixels > T$, alors elle devient $255$ (blanc) ; inversement, si $pixels < T$, elle devient $0$ (noire).
 - `+` - Regroupe les deux fonctions
 - `cv2.THRESH_OTSU` - Active le calcul automatique de $T$ avec Otsu
 
-La fonction nous renvoie deux valeurs `ImageBinaire` corresponds a l'image final binaire en noir et blanc, ainsi que `Seuil` le seuil qui a ete determine par Otsu.
+La fonction nous renvoie deux valeurs : `ImageBinaire`, qui correspond à l'image binaire finale en noire et blanc, ainsi que `Seuil`, le seuil qui a été déterminé par Otsu.
 ```python
 Seuil, ImageBinaire = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 ```
@@ -98,17 +98,17 @@ La fonction nous renvoie deux valeurs : `contours` qui correspond à l'ensemble 
 contours, hierarchie = cv2.findContours(ImageBinaire, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
 ```
 
-La variable `contours` est un tuple c'est un conteneur Python qui range plusieurs valeurs dans un ordre précis, et qui ne peut plus être modifié une fois créé. Dans notres cas on stocke des matrices qui contienne les informations suivante 
+La variable `contours` est un tuple. C'est un conteneur Python qui range plusieurs valeurs dans un ordre précis et qui ne peut plus être modifié une fois créé. Dans notre cas, on stocke des matrices qui contiennent les informations suivantes :
 
 - $N$ : le nombre de points du contour ;
 - $1$ : une dimension imposée par OpenCV, sans utilité pour nous ;
 - $2$ : les coordonnées $(x, y)$ d'un point.
 
-#### 2.2.2 Representations des contours
+#### 2.2.2 Représentation des contours
 
-Les coordonnées des contours de notre pieces sont maintenant obtenue neanmoins il encore enregistrer sous la forme de matrice pour les afficher visuelement, on commence par crée une image. Le meilleur moyen de faire cela est crée une matrice de taille identique a celle de l'image initial, on assigne zero pour l'ensemble de la matrice cela nous donne une image noir
+Les coordonnées des contours de notre pièce sont maintenant obtenues. Néanmoins, elles sont encore enregistrées sous la forme de matrices. Pour les afficher visuellement, on commence par créer une image. Le meilleur moyen de procéder est de créer une matrice de taille identique à celle de l'image initiale. On assigne zéro à l'ensemble des éléments de la matrice, ce qui nous donne une image noire.
 
-- `black_image` - Nom de la variable ou la matrice est enregistre 
+- `black_image` - Nom de la variable dans laquelle la matrice est enregistrée
 
 $$
 N = \begin{pmatrix}
@@ -126,18 +126,18 @@ $$
 black_image = np.zeros_like(image)
 ```
 
-Nous avons donc notre matrice vierge et l'ensemble des coordonées des points qui correspondent au contour. La derniere etape consiste a ecrire une nouvelle valeurs sur les coordonees des contours. Ainsi on obtiendra une representation du contours.
+Nous avons donc notre matrice vierge et l'ensemble des coordonnées des points qui correspondent au contour. La dernière étape consiste à écrire une nouvelle valeur aux coordonnées des contours. Ainsi, on obtiendrà une représentation du contour.
 
-Les dimensions sont represente de la maniere suivante sur OpenCV :
+Les dimensions sont représentées de la manière suivante dans OpenCV :
 
 <img width="348" height="295" alt="Copie de Cospie de Image initial(5)" src="https://github.com/user-attachments/assets/c7a8f852-eb64-424e-bfea-5fe01a94211f" />
 
 
-- `black_image` - l'image noire créée avec np.zeros_like l'image sur laquelle on dessine
-- `contours` - le tuple de matrices de findContours quels contours on dessine
-- `-1` - un entier combien on en dessine
-- `(0, 255, 0)` - un tuple de 3 valeurs la couleur, en BGR, cela corresponds a des trait vert
-- `2` - un entier l'épaisseur du trait, en pixels
+- `black_image` - L'image noire créée avec `np.zeros_like`, sur laquelle on dessine
+- `contours` - Le tuple de matrices renvoyé par `findContours`, qui contient les contours à dessiner
+- `-1` - Un entier qui indique combien de contours on dessine
+- `(0, 255, 0)` - Un tuple de 3 valeurs représentant la couleur en BGR ; cela correspond à un trait vert
+- `2` - Un entier qui indique l'épaisseur du trait, en pixels
 
 ```python
 cv2.drawContours(black_image, contours, -1, (0, 255, 0), 2)
@@ -147,9 +147,9 @@ cv2.drawContours(black_image, contours, -1, (0, 255, 0), 2)
 
 #### 2.2.3 Filtrage du bruit
 
-Neamoins l'image comporte des bruits cela peut etre corriger avec des calculs d'aire en specifiant que l'on ne souhaite garder les aires superieur a une certaine valeurs ainsi on supprime tous les probleme precedement detecter 
+Néanmoins, l'image comporte du bruit. Cela peut être corrigé à l'aide de calculs d'aire, en spécifiant que l'on souhaite uniquement conserver les aires supérieures à une certaine valeur. Ainsi, on supprime tous les problèmes précédemment détectés.
 
-On determine un seuil d'aire a 8000 cela permet de garder la pieces sont aire est bien plus importante et de supprimer le bruit
+On détermine un seuil d'aire à 8 000. Cela permet de garder la pièce, dont l'aire est bien plus importante, et de supprimer le bruit.
 
 $$
 A = \frac{1}{2}\left|\sum_{i=1}^{N} \left(x_i \, y_{i+1} - x_{i+1} \, y_i\right)\right|
@@ -172,37 +172,37 @@ for c in contours:
 
 <img width="469" height="352" alt="Image_screenshotwW_20 12 2026" src="https://github.com/user-attachments/assets/85a38f3d-6e9a-4a23-b8dc-148adf5772ff" />
 
-### 2.3 Encadrement des pieces
+### 2.3 Encadrement des pièces
 
-#### 2.3.1 Determinations des coordonées
+#### 2.3.1 Détermination des coordonnées
 
-Nous avons precedement determine les coordonees de l'ensemble des points avec la fonction `findContours`, cette detection comportait de nombreux bruit, qui on ete supprime grace a un filtre le resultat de notre detection avec le filtre est donc enregistre dans la variable `grands`.
+Nous avons précédemment déterminé les coordonnées de l'ensemble des points avec la fonction `findContours`. Cette détection comportait de nombreux bruits, qui ont été supprimés grâce à un filtre. Le résultat de notre détection après filtrage est donc enregistré dans la variable `grands`.
 
-Pour tracer ce rectangle il nous faut selectionner les points quatre cote du rectangle. On cherche donc $x_{min}$, $x_{max}$, $y_{min}$ et $y_{max}$.
+Pour tracer ce rectangle, il nous faut sélectionner les quatre points correspondant aux coins du rectangle. On cherche donc $x_{min}$, $x_{max}$, $y_{min}$ et $y_{max}$.
 
 <img width="571" height="465" alt="Copie de Copie de Copie de ImagedadQS initial(3)" src="https://github.com/user-attachments/assets/8f33ae47-f646-4467-a7ef-e815cd766c37" />
 
-Ainsi grace a c'est quatre point on pourra determiner un rectangle autour de la piece. Pour effectuer ce trie on utilise la fonction `boundingRect` qui recupere les valeurs que l'on souahite dans la matrice qui est contenue dans la fonction `grands`.
+Ainsi, grâce à ces quatre points, on pourra déterminer un rectangle autour de la pièce. Pour effectuer ce tri, on utilise la fonction `boundingRect`, qui récupère les valeurs souhaitées dans la matrice contenue dans la variable `grands`.
 
 - `x, y, w, h` - Les 4 points $x_{min}$, $x_{max}$, $y_{min}$ et $y_{max}$.
-- `grands` - La variable depuis laquelle on souhaite utiliser les valeurs pour appliquer le trie des valeurs.
+- `grands` - La variable dans laquelle on récupère les valeurs pour effectuer le tri.
 
 ```python
 x, y, w, h = cv2.boundingRect(grands[0])
 ```
 
-On a donc les coordonees de tous les points il faut juste tracer le rectangle.
+On a donc les coordonnées de tous les points. Il faut maintenant tracer le rectangle.
 
-#### 2.3.2 Tracage du rectangle
+#### 2.3.2 Traçage du rectangle
 
 
-On a donc les coordonees de tous les points il faut juste tracer le rectangle.Le meilleur moyen est de decomposer en quatre ligne le triangle. Que l'on va dessiner independament. On utilisera la fonction `line` pour tracer les lignes. 
+On a donc les coordonnées de tous les points. Il faut maintenant tracer le rectangle.Le meilleur moyen est de decomposer en quatre ligne le triangle. Que l'on va dessiner independament. On utiliserà la fonction `line` pour tracer les lignes. 
 
-- `image` - Ou l'on souhaite dessiner notre ligne
-- `(x, y)` - Le point de depart 
-- `(x + w, y)` - Le point d'arriver
-- `(255, 0, 0)` - La couleurs du trait
-- `5` - L'eppaiseur de notre trait
+- `image` - L'image sur laquelle on souhaite dessiner notre ligne
+- `(x, y)` - Le point de départ
+- `(x + w, y)` - Le point d'arrivée
+- `(255, 0, 0)` - La couleur du trait
+- `5` - L'épaisseur de notre trait
 
 ```python
 cv2.line(image, (x, y),         (x + w, y),     (255, 0, 0), 5)  # haut
@@ -210,17 +210,17 @@ cv2.line(image, (x + w, y),     (x + w, y + h), (255, 0, 0), 5)  # droite
 cv2.line(image, (x + w, y + h), (x, y + h),     (255, 0, 0), 5)  # bas
 cv2.line(image, (x, y + h),     (x, y),         (255, 0, 0), 5)  # gauche
 ```
-On obtient ainsi l'image suivante
+On obtient ainsi l'image suivante :
 
 <img width="469" height="352" alt="Image_screenshot_21 12 2026" src="https://github.com/user-attachments/assets/61c1dda3-cd68-43e9-98eb-13cdb829ab98" />
 
 <img width="469" height="352" alt="Image_screendqsdshot_21 12 2026" src="https://github.com/user-attachments/assets/6adbad8f-9b83-4aa9-8b73-9c0b7503db29" />
 
-On observe que notre rectangle encadre une petit zone et a la plus petit aire du rectangle pour corriger cela on applique un filtre.
+On observe que notre rectangle encadre une petite zone et possède la plus petite aire. Pour corriger cela, on applique un filtre.
 
 #### 2.3.3 Application d'un filtre
 
-On va selectionner la plus grande aire avant de donner a la fonction `boundingRect` ainsi on ne gardera que la plus grande partie qui corresponds a la piece
+On va sélectionner le contour ayant la plus grande aire avant de le donner à la fonction `boundingRect`. Ainsi, on ne gardera que la plus grande partie, qui correspond à la pièce.
 
 
 - `plus_grand` - la variable qui reçoit le résultat : le contour d'aire maximale
@@ -237,32 +237,32 @@ x, y, w, h = cv2.boundingRect(plus_grand)
 <img width="469" height="352" alt="Image_screegfnshot_21 12 2026" src="https://github.com/user-attachments/assets/4eaa9cf2-6a78-4407-8fd9-77302681c889" />
 
 
-Apres cela on obtient donc un cadre parfait autour de notre piece.
+Après cela, on obtient donc un cadre parfait autour de notre pièce.
 
 <img width="451" height="763" alt="Copie de Copie de Copie de Ixsmage initial(1)" src="https://github.com/user-attachments/assets/583623b2-fd30-4a2c-9d36-3925e90ed354" />
 
-### 2.4 Idendification de la couleurs
+### 2.4 Identification de la couleur
 
-Nous avons maintenant grace au precedent processus parfaitement identifier la piece dans notre environement, il ne reste plus qu'a determine la couleur.
+Grâce au processus précédent, nous avons maintenant parfaitement identifié la pièce dans notre environnement. Il ne reste plus qu'à déterminer sa couleur.
 
 #### 2.4.1 Le dictionnaire
 
-OpenCV utilise le format de couleur BGR (Blue, Green, Red) neamoins l'incoveneint est qu'il integre toute les composante de l'image, en fonction de la luminosite la couleurs detecte peut etre differente, on utilise donc le format HSV (Hue, Saturation, Value) cela permet de decomposer l'image est ainsi d'isoler la couleurs de parametre qui peuvent la perturber comme la luminosite. 
+OpenCV utilise le format de couleur BGR (Blue, Green, Red). Néanmoins, l'inconvénient est qu'il intègre toutes les composantes de l'image. En fonction de la luminosité, la couleur détectée peut être différente. On utilise donc le format HSV (Hue, Saturation, Value), qui permet de décomposer l'image et ainsi d'isoler la couleur des paramètres qui peuvent la perturber, comme la luminosité.
 
-Il est represnete de la maniere suivante : 
+Il est représenté de la manière suivante :
 
 <img width="347" height="347" alt="Triangulo_HSV(1)" src="https://github.com/user-attachments/assets/d9c86a48-1289-4cd2-960e-644efb261b89" />
 
-- **Hue** - Corresponds a la teinte de la piece est donc la couleurs c'est ce parametre qui va nous interesse pour la detection
+- **Hue** - Correspond à la teinte de la pièce, et donc à la couleur. C'est ce paramètre qui va nous intéresser pour la détection.
 
 - **Saturation** - correspond à l'intensité de la couleur, c'est-à-dire à son écart avec le gris. Elle varie de 0 à 255 : 0 donne un gris (ou du blanc ou du noir), 255 une couleur pure et vive. Elle permet d'écarter les pixels ternes, dont la teinte n'est pas fiable.
 
-- **Value** - correspond à la luminosité du pixel. Elle varie de 0 à 255 : 0 donne du noir, 255 un pixel à sa luminosité maximale. C'est le seul canal qui change quand l'éclairage varie, ce qui permet de reconnaître une même couleur à l'ombre ou en pleine lumière.
+- **Value** - correspond à la luminosité du pixels. Elle varie de 0 à 255 : 0 donne du noire, 255 un pixel à sa luminosité maximale. C'est le seul canal qui change quand l'éclairage varie, ce qui permet de reconnaître une même couleur à l'ombre ou en pleine lumière.
 
-La premiere etape consiste a cree un dictionaire dans notre code qui va corresspondre a de tres nombreuse couleurs.
+La première étape consiste à créer un dictionnaire dans notre code, qui va correspondre à de très nombreuses couleurs.
 
-On declare notre dictionaire `COULEURS` qui va contenir deux informations $(H_{max}, S_{max}, V_{max})$ et $(H_{min}, S_{min}, V_{min})$
-C'est la plage de une couleurs qui est compose de 2 tuples d'entier. Le rouge est une exception il contient 2 plages, la teinte etant represente par un angle de 180° le rouge est donc entre le debut et la fin.
+On déclare notre dictionnaire `COULEURS`, qui va contenir deux informations : $(H_{max}, S_{max}, V_{max})$ et $(H_{min}, S_{min}, V_{min})$.
+C'est la plage d'une couleur, qui est composée de deux tuples d'entiers. Le rouge est une exception : il contient deux plages. La teinte étant représentée par un angle compris entre 0 et 180°, le rouge se trouve donc au début et à la fin de l'échelle.
 
 ```python
 COULEURS = {
@@ -284,7 +284,7 @@ COULEURS = {
 Le programme ne connaît pas la couleur de la pièce. On crée une fonction qui va fonctionner de la manière suivante : elle va analyser l'ensemble des pixels de la zone où la pièce est détectée. Elle va ensuite comparer la couleur de chaque pixel de l'image avec celles de la bibliothèque. Ainsi, la couleur présente dans le plus grand nombre de pixels et correspondant à une couleur contenue dans la bibliothèque sera considérée comme la couleur de notre pièce.
 
 * `def trouver_couleur(image_hsv, masque_piece):` - Définit la fonction en prenant deux paramètres : l'image convertie en espace HSV (`image_hsv`) et le masque noir et blanc de la pièce isolée (`masque_piece`).
-* `meilleur_nom, meilleur_nb = "inconnue", 0` - Initialise deux variables pour garder en mémoire la meilleure correspondance trouvée jusqu'ici (aucun nom connu et 0 pixel compté par défaut).
+* `meilleur_nom, meilleur_nb = "inconnue", 0` - Initialise deux variables pour garder en mémoire la meilleure correspondance trouvée jusqu'ici (aucun nom connu et 0 pixels compté par défaut).
 * `for nom, plages in COULEURS.items():` - Parcourt un par un chaque élément du dictionnaire `COULEURS`, en récupérant son nom (ex: `"rouge"`) et sa liste de plages HSV (`plages`).
 * `masque = np.zeros_like(masque_piece)` - Crée une image entièrement noire (remplie de zéros) de la même taille que `masque_piece` pour y accumuler les pixels correspondant à la couleur en cours de test.
 * `for bas, haut in plages:` - Boucle sur chaque paire de seuils `(bas, haut)` associée à la couleur testée (utile notamment pour le rouge qui possède deux plages distinctes).
@@ -332,7 +332,7 @@ for c in grands:
 
 ```
 
-### 2.5 Essaie avec fonds blanc
+### 2.5 Essai avec un fond blanc
 
 
 
@@ -350,4 +350,3 @@ for c in grands:
 [max(..., key=...)](https://docs.python.org/3/builtins/functions.html#max)
 
 [cv2.contourArea)](https://docs.opencv.org/4.13.0/dd/d49/tutorial_py_contour_features.html)
-
