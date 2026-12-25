@@ -359,9 +359,9 @@ else:
 ```
 
 
-### 2.5 Essai avec un fond blanc
+### 2.5 Essaie
 
-
+Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces pour realiser un test, on obtient ainsi les resultat suivant 
 
 
 
