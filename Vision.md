@@ -376,6 +376,8 @@ On realise des test pour la pertinence du HSV
 
 <img width="794" height="620" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
 
+Test sur un environement reel.
+
 <img width="500" height="279" alt="Contour_screeqwxnshot_25 12 2026" src="https://github.com/user-attachments/assets/140a83e1-2a5f-41b0-8c33-8c03018076d4" />
 <img width="500" height="279" alt="Image_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/cb80bffb-66bb-40a6-9dbe-bdaf581ccd17" />
 <img width="500" height="279" alt="Masque_screenssxhot_25 12 2026" src="https://github.com/user-attachments/assets/f6549021-1d23-4e3a-94e7-4a3c1e82f632" />
