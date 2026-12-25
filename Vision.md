@@ -367,22 +367,26 @@ Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse coul
 
 La piece avec c'est tres nombreuses couleurs est parfaitement analyse sans aucun probleme. 
 
-L'analyse de contours ainsi que la zone de la piece detecte est parfaite juste une petit ombre en bas mais qui reste negligable dans notre cas.
+L'analyse de contours ainsi que la zone de la piece detecte est parfaite. Neamoins une petit ombre situé en bas de la piece est presente, elle restera negligable dans notre cas.
 
 <img width="384" height="288" alt="Contour_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/6e1849c8-a7da-4e9f-81a9-0b9b4e3a3a89" />
 <img width="384" height="288" alt="Masque_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/0c7ad8c5-2ef2-45cf-984b-f478c5792f45" />
 
-On realise des test pour la pertinence du HSV
+On réalise des tests pour vérifier la pertinence de l'espace colorimétrique HSV. L'ensemble des tests nous donne la bonne couleur en sortie. Nous intégrons maintenant un test plus poussé.
+
+Ce test permet d'aller au-delà d'un simple résultat en mesurant la marge de confiance du programme pour chaque couleur. Il permet ainsi d'évaluer le niveau de confiance du programme dans l'identification de la couleur de chaque pièce.
 
 <img width="794" height="620" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
 
-Test sur un environement reel.
+On applique notre code à notre maquette, qui présente un environnement complexe.
 
 <img width="500" height="279" alt="Contour_screeqwxnshot_25 12 2026" src="https://github.com/user-attachments/assets/140a83e1-2a5f-41b0-8c33-8c03018076d4" />
 <img width="500" height="279" alt="Image_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/cb80bffb-66bb-40a6-9dbe-bdaf581ccd17" />
 <img width="500" height="279" alt="Masque_screenssxhot_25 12 2026" src="https://github.com/user-attachments/assets/f6549021-1d23-4e3a-94e7-4a3c1e82f632" />
 
+On obtient des résultats qui ne sont absolument pas exploitables. Il va donc falloir adapter notre code.
 
+Cela est dû à nos seuils : nous analysons l'ensemble de l'image avec seulement deux seuils, alors qu'elle contient bien plus de nuances.
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
