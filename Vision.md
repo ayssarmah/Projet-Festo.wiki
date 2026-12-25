@@ -402,6 +402,8 @@ On obtient des résultats qui ne sont absolument pas exploitables. Il va donc fa
 
 Cela est dû à nos seuils : nous analysons l'ensemble de l'image avec seulement deux seuils, alors qu'elle contient bien plus de nuances.
 
+### 2.3 Améliorations du programme
+
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
 
