@@ -363,7 +363,13 @@ else:
 
 Le programme est en theorie parfaitment fonctionnel, on simule de nombreuse couleurs de pieces pour realiser un test, on obtient ainsi les resultat suivant 
 
-<iframe width="402" height="346" frameborder="0" scrolling="no" src="https://univsmb-my.sharepoint.com/personal/ayssar_mahjoub_etu_univ-smb_fr/_layouts/15/Doc.aspx?sourcedoc={e04a093f-b83f-402e-a3ac-82b9dc198872}&action=embedview&wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdInConfigurator=True&wdInConfigurator=True"></iframe>
+<img width="469" height="352" alt="reel2" src="https://github.com/user-attachments/assets/7e310927-5be5-4cad-9024-a553b19f0a06" />
+<img width="469" height="352" alt="Image_screenshot_25 12 2026" src="https://github.com/user-attachments/assets/b37e30b6-a830-4034-94c0-ace3d78b5c38" />
+
+
+
+<img width="5946" height="4204" alt="Test de répartition colorimétrique HSV pdf(2)" src="https://github.com/user-attachments/assets/ab38292c-e5b2-4f22-9c56-2fbb58fcdb7a" />
+
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
