@@ -313,6 +313,14 @@ def trouver_couleur(image_hsv, masque_piece):
 
 #### 2.4.1 Application
 
+Cette partie du code prépare l'image au format adapté à l'analyse des couleurs, puis isole chaque grande pièce détectée une par une afin de pouvoir appeler la fonction `trouver_couleur` sur chacune d'elles.
+
+* `image_hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)` - Convertit l'image originale de l'espace colorimétrique **BGR** (Bleu, Vert, Rouge) vers l'espace **HSV** (Teinte, Saturation, Valeur), beaucoup plus fiable pour reconnaître des couleurs.
+* `for c in grands:` - Parcourt un par un chaque contour `c` contenu dans la liste `grands` (les pièces suffisamment grandes pour être analysées).
+* `masque_piece = np.zeros_like(gray)` - Crée une image entièrement noire (remplie de zéros) de la même taille et du même format (1 seul canal) que `gray`. Elle servira de masque vierge pour isoler la pièce en cours.
+* `cv2.drawContours(masque_piece, [c], -1, 255, -1)` - Dessine le contour `[c]` sur l'image noire `masque_piece`. Le premier `-1` indique qu'on dessine tout ce qui est dans la liste (ici le seul contour `[c]`), `255` définit la couleur blanche, et le dernier `-1` indique qu'il faut **remplir l'intérieur** du contour.
+* `couleur = trouver_couleur(image_hsv, masque_piece)` - Appelle la fonction `trouver_couleur` en lui passant l'image HSV et le masque blanc de la pièce isolée, puis enregistre le nom de la couleur majoritaire retourné dans la variable `couleur`.
+
 ```python
 
 image_hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV) #Convertie de BGR vers HSV
