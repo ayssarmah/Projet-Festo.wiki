@@ -463,6 +463,8 @@ for nom, fenetre in FENETRES.items():
 
 #### 2.6.x Fonction cyclique 
 
+#### 2.6.x Lecture video
+
 ### 2.7 Problemaitique polarisation 
 
 
