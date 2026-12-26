@@ -403,6 +403,7 @@ On obtient des résultats qui ne sont absolument pas exploitables. Il va donc fa
 Cela est dû à nos seuils : nous analysons l'ensemble de l'image avec seulement deux seuils, alors qu'elle contient bien plus de nuances.
 
 ### 2.6 Améliorations du programme
+
 ```python
 # ============ PARTIE 3 : réglages (AJOUT) ============
 # Fenêtres de détection : (X1, Y1, X2, Y2), à placer là où une pièce se pose
@@ -459,6 +460,22 @@ for nom, fenetre in FENETRES.items():
     cv2.rectangle(resultat, (X1, Y1), (X2, Y2), (255, 0, 0), 2)
     cv2.putText(resultat, f"{nom}: {couleur}", (X1, Y1 - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 0, 0), 2)
 ```
+
+#### 2.6.x Fonction cyclique 
+
+### 2.7 Problemaitique polarisation 
+
+
+## 3 Configuration materiel
+
+### 3.1 Rasberry Pi
+
+#### 3.1.1 Implementation du code
+
+#### 3.1.1 Fonction S7
+
+
+### 3.2 Camera
 
 ## Source
 [Tuto OpenCV Python #5- Contours et Détection De forme](https://youtu.be/g2xPdt3lVrw?si=wPPU0bGoBkJb5B1D)
